@@ -5,194 +5,210 @@
  * Generates a comprehensive security status report
  */
 
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
+const fs = require("fs");
+const path = require("path");
+const { execSync } = require("child_process");
 
 class SecurityDashboard {
-  constructor() {
-    this.reports = {};
-  }
+	constructor() {
+		this.reports = {};
+	}
 
-  async generateDashboard() {
-    console.log('🔍 Generating Security Dashboard...\n');
+	async generateDashboard() {
+		console.log("🔍 Generating Security Dashboard...\n");
 
-    // Gather all security reports
-    await this.gatherReports();
+		// Gather all security reports
+		await this.gatherReports();
 
-    // Generate HTML dashboard
-    const html = this.generateHTML();
+		// Generate HTML dashboard
+		const html = this.generateHTML();
 
-    // Write dashboard
-    const dashboardPath = path.join(process.cwd(), 'security-dashboard.html');
-    fs.writeFileSync(dashboardPath, html);
+		// Write dashboard
+		const dashboardPath = path.join(process.cwd(), "security-dashboard.html");
+		fs.writeFileSync(dashboardPath, html);
 
-    console.log(`✅ Security dashboard generated: ${dashboardPath}`);
-    console.log(`🌐 Open in browser: file://${dashboardPath}`);
+		console.log(`✅ Security dashboard generated: ${dashboardPath}`);
+		console.log(`🌐 Open in browser: file://${dashboardPath}`);
 
-    return dashboardPath;
-  }
+		return dashboardPath;
+	}
 
-  async gatherReports() {
-    // Security audit report
-    this.reports.audit = this.getAuditReport();
+	async gatherReports() {
+		// Security audit report
+		this.reports.audit = this.getAuditReport();
 
-    // Custom security check report
-    this.reports.custom = this.getCustomSecurityReport();
+		// Custom security check report
+		this.reports.custom = this.getCustomSecurityReport();
 
-    // Vercel security report
-    this.reports.vercel = this.getVercelSecurityReport();
+		// Vercel security report
+		this.reports.vercel = this.getVercelSecurityReport();
 
-    // Dependency analysis
-    this.reports.dependencies = await this.getDependencyAnalysis();
+		// Dependency analysis
+		this.reports.dependencies = await this.getDependencyAnalysis();
 
-    // Code quality metrics
-    this.reports.codeQuality = this.getCodeQualityMetrics();
-  }
+		// Code quality metrics
+		this.reports.codeQuality = this.getCodeQualityMetrics();
+	}
 
-  getAuditReport() {
-    try {
-      const auditPath = path.join(process.cwd(), 'audit-results.json');
-      if (fs.existsSync(auditPath)) {
-        return JSON.parse(fs.readFileSync(auditPath, 'utf8'));
-      }
-    } catch (error) {
-      console.warn('Could not read audit report:', error.message);
-    }
-    return { metadata: { vulnerabilities: { critical: 0, high: 0, moderate: 0, low: 0 } } };
-  }
+	getAuditReport() {
+		try {
+			const auditPath = path.join(process.cwd(), "audit-results.json");
+			if (fs.existsSync(auditPath)) {
+				return JSON.parse(fs.readFileSync(auditPath, "utf8"));
+			}
+		} catch (error) {
+			console.warn("Could not read audit report:", error.message);
+		}
+		return {
+			metadata: {
+				vulnerabilities: { critical: 0, high: 0, moderate: 0, low: 0 },
+			},
+		};
+	}
 
-  getCustomSecurityReport() {
-    try {
-      const reportPath = path.join(process.cwd(), 'security-report.json');
-      if (fs.existsSync(reportPath)) {
-        return JSON.parse(fs.readFileSync(reportPath, 'utf8'));
-      }
-    } catch (error) {
-      console.warn('Could not read custom security report:', error.message);
-    }
-    return { summary: { issues: 0, warnings: 0, total: 0 }, issues: [], warnings: [] };
-  }
+	getCustomSecurityReport() {
+		try {
+			const reportPath = path.join(process.cwd(), "security-report.json");
+			if (fs.existsSync(reportPath)) {
+				return JSON.parse(fs.readFileSync(reportPath, "utf8"));
+			}
+		} catch (error) {
+			console.warn("Could not read custom security report:", error.message);
+		}
+		return {
+			summary: { issues: 0, warnings: 0, total: 0 },
+			issues: [],
+			warnings: [],
+		};
+	}
 
-  getVercelSecurityReport() {
-    try {
-      const reportPath = path.join(process.cwd(), 'vercel-security-report.json');
-      if (fs.existsSync(reportPath)) {
-        return JSON.parse(fs.readFileSync(reportPath, 'utf8'));
-      }
-    } catch (error) {
-      console.warn('Could not read Vercel security report:', error.message);
-    }
-    return { summary: { errors: 0, warnings: 0, passed: true }, errors: [], warnings: [] };
-  }
+	getVercelSecurityReport() {
+		try {
+			const reportPath = path.join(
+				process.cwd(),
+				"vercel-security-report.json",
+			);
+			if (fs.existsSync(reportPath)) {
+				return JSON.parse(fs.readFileSync(reportPath, "utf8"));
+			}
+		} catch (error) {
+			console.warn("Could not read Vercel security report:", error.message);
+		}
+		return {
+			summary: { errors: 0, warnings: 0, passed: true },
+			errors: [],
+			warnings: [],
+		};
+	}
 
-  async getDependencyAnalysis() {
-    const analysis = {
-      total: 0,
-      dev: 0,
-      prod: 0,
-      licenses: {},
-      outdated: []
-    };
+	async getDependencyAnalysis() {
+		const analysis = {
+			total: 0,
+			dev: 0,
+			prod: 0,
+			licenses: {},
+			outdated: [],
+		};
 
-    try {
-      const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+		try {
+			const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
 
-      // Count dependencies
-      analysis.prod = Object.keys(packageJson.dependencies || {}).length;
-      analysis.dev = Object.keys(packageJson.devDependencies || {}).length;
-      analysis.total = analysis.prod + analysis.dev;
+			// Count dependencies
+			analysis.prod = Object.keys(packageJson.dependencies || {}).length;
+			analysis.dev = Object.keys(packageJson.devDependencies || {}).length;
+			analysis.total = analysis.prod + analysis.dev;
 
-      // Check for outdated packages
-      try {
-        const outdatedOutput = execSync('npm outdated --json', { encoding: 'utf8' });
-        const outdated = JSON.parse(outdatedOutput);
-        analysis.outdated = Object.keys(outdated);
-      } catch (error) {
-        // npm outdated exits with code 1 when packages are outdated
-      }
+			// Check for outdated packages
+			try {
+				const outdatedOutput = execSync("npm outdated --json", {
+					encoding: "utf8",
+				});
+				const outdated = JSON.parse(outdatedOutput);
+				analysis.outdated = Object.keys(outdated);
+			} catch (error) {
+				// npm outdated exits with code 1 when packages are outdated
+			}
+		} catch (error) {
+			console.warn("Could not analyze dependencies:", error.message);
+		}
 
-    } catch (error) {
-      console.warn('Could not analyze dependencies:', error.message);
-    }
+		return analysis;
+	}
 
-    return analysis;
-  }
+	getCodeQualityMetrics() {
+		const metrics = {
+			files: 0,
+			lines: 0,
+			functions: 0,
+			complexity: 0,
+		};
 
-  getCodeQualityMetrics() {
-    const metrics = {
-      files: 0,
-      lines: 0,
-      functions: 0,
-      complexity: 0
-    };
+		try {
+			const srcDir = path.join(process.cwd(), "src");
+			if (fs.existsSync(srcDir)) {
+				metrics.files = this.countFiles(srcDir, /\.(js|jsx|ts|tsx)$/);
+				metrics.lines = this.countLines(srcDir);
+			}
+		} catch (error) {
+			console.warn("Could not calculate code metrics:", error.message);
+		}
 
-    try {
-      const srcDir = path.join(process.cwd(), 'src');
-      if (fs.existsSync(srcDir)) {
-        metrics.files = this.countFiles(srcDir, /\.(js|jsx|ts|tsx)$/);
-        metrics.lines = this.countLines(srcDir);
-      }
-    } catch (error) {
-      console.warn('Could not calculate code metrics:', error.message);
-    }
+		return metrics;
+	}
 
-    return metrics;
-  }
+	countFiles(dir, pattern) {
+		let count = 0;
 
-  countFiles(dir, pattern) {
-    let count = 0;
+		function scan(currentDir) {
+			const items = fs.readdirSync(currentDir);
 
-    function scan(currentDir) {
-      const items = fs.readdirSync(currentDir);
+			items.forEach((item) => {
+				const fullPath = path.join(currentDir, item);
+				const stat = fs.statSync(fullPath);
 
-      items.forEach(item => {
-        const fullPath = path.join(currentDir, item);
-        const stat = fs.statSync(fullPath);
+				if (stat.isDirectory() && !item.startsWith(".")) {
+					scan(fullPath);
+				} else if (pattern.test(item)) {
+					count++;
+				}
+			});
+		}
 
-        if (stat.isDirectory() && !item.startsWith('.')) {
-          scan(fullPath);
-        } else if (pattern.test(item)) {
-          count++;
-        }
-      });
-    }
+		scan(dir);
+		return count;
+	}
 
-    scan(dir);
-    return count;
-  }
+	countLines(dir) {
+		let lines = 0;
 
-  countLines(dir) {
-    let lines = 0;
+		function scan(currentDir) {
+			const items = fs.readdirSync(currentDir);
 
-    function scan(currentDir) {
-      const items = fs.readdirSync(currentDir);
+			items.forEach((item) => {
+				const fullPath = path.join(currentDir, item);
+				const stat = fs.statSync(fullPath);
 
-      items.forEach(item => {
-        const fullPath = path.join(currentDir, item);
-        const stat = fs.statSync(fullPath);
+				if (stat.isDirectory() && !item.startsWith(".")) {
+					scan(fullPath);
+				} else if (/\.(js|jsx|ts|tsx)$/.test(item)) {
+					const content = fs.readFileSync(fullPath, "utf8");
+					lines += content.split("\n").length;
+				}
+			});
+		}
 
-        if (stat.isDirectory() && !item.startsWith('.')) {
-          scan(fullPath);
-        } else if (/\.(js|jsx|ts|tsx)$/.test(item)) {
-          const content = fs.readFileSync(fullPath, 'utf8');
-          lines += content.split('\n').length;
-        }
-      });
-    }
+		scan(dir);
+		return lines;
+	}
 
-    scan(dir);
-    return lines;
-  }
+	generateHTML() {
+		const vuln = this.reports.audit.metadata.vulnerabilities;
+		const custom = this.reports.custom.summary;
+		const vercel = this.reports.vercel.summary;
+		const deps = this.reports.dependencies;
+		const code = this.reports.codeQuality;
 
-  generateHTML() {
-    const vuln = this.reports.audit.metadata.vulnerabilities;
-    const custom = this.reports.custom.summary;
-    const vercel = this.reports.vercel.summary;
-    const deps = this.reports.dependencies;
-    const code = this.reports.codeQuality;
-
-    return `
+		return `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -234,19 +250,19 @@ class SecurityDashboard {
                 <h3>🚨 Vulnerabilities</h3>
                 <div class="metric">
                     <span class="metric-label">Critical:</span>
-                    <span class="metric-value status ${vuln.critical > 0 ? 'status-danger' : 'status-good'}">${vuln.critical}</span>
+                    <span class="metric-value status ${vuln.critical > 0 ? "status-danger" : "status-good"}">${vuln.critical}</span>
                 </div>
                 <div class="metric">
                     <span class="metric-label">High:</span>
-                    <span class="metric-value status ${vuln.high > 0 ? 'status-danger' : 'status-good'}">${vuln.high}</span>
+                    <span class="metric-value status ${vuln.high > 0 ? "status-danger" : "status-good"}">${vuln.high}</span>
                 </div>
                 <div class="metric">
                     <span class="metric-label">Moderate:</span>
-                    <span class="metric-value status ${vuln.moderate > 0 ? 'status-warning' : 'status-good'}">${vuln.moderate}</span>
+                    <span class="metric-value status ${vuln.moderate > 0 ? "status-warning" : "status-good"}">${vuln.moderate}</span>
                 </div>
                 <div class="metric">
                     <span class="metric-label">Low:</span>
-                    <span class="metric-value status ${vuln.low > 0 ? 'status-warning' : 'status-good'}">${vuln.low}</span>
+                    <span class="metric-value status ${vuln.low > 0 ? "status-warning" : "status-good"}">${vuln.low}</span>
                 </div>
             </div>
 
@@ -254,14 +270,14 @@ class SecurityDashboard {
                 <h3>🔍 Custom Security Checks</h3>
                 <div class="metric">
                     <span class="metric-label">Issues:</span>
-                    <span class="metric-value status ${custom.issues > 0 ? 'status-danger' : 'status-good'}">${custom.issues}</span>
+                    <span class="metric-value status ${custom.issues > 0 ? "status-danger" : "status-good"}">${custom.issues}</span>
                 </div>
                 <div class="metric">
                     <span class="metric-label">Warnings:</span>
-                    <span class="metric-value status ${custom.warnings > 0 ? 'status-warning' : 'status-good'}">${custom.warnings}</span>
+                    <span class="metric-value status ${custom.warnings > 0 ? "status-warning" : "status-good"}">${custom.warnings}</span>
                 </div>
                 <div class="issues-list">
-                    ${custom.issues.map(issue => `<div class="issue issue-${issue.severity}">${issue.message}</div>`).join('')}
+                    ${custom.issues.map((issue) => `<div class="issue issue-${issue.severity}">${issue.message}</div>`).join("")}
                 </div>
             </div>
 
@@ -269,15 +285,15 @@ class SecurityDashboard {
                 <h3>🚀 Vercel Deployment</h3>
                 <div class="metric">
                     <span class="metric-label">Status:</span>
-                    <span class="metric-value status ${vercel.passed ? 'status-good' : 'status-danger'}">${vercel.passed ? 'PASSED' : 'FAILED'}</span>
+                    <span class="metric-value status ${vercel.passed ? "status-good" : "status-danger"}">${vercel.passed ? "PASSED" : "FAILED"}</span>
                 </div>
                 <div class="metric">
                     <span class="metric-label">Errors:</span>
-                    <span class="metric-value status ${vercel.errors > 0 ? 'status-danger' : 'status-good'}">${vercel.errors}</span>
+                    <span class="metric-value status ${vercel.errors > 0 ? "status-danger" : "status-good"}">${vercel.errors}</span>
                 </div>
                 <div class="metric">
                     <span class="metric-label">Warnings:</span>
-                    <span class="metric-value status ${vercel.warnings > 0 ? 'status-warning' : 'status-good'}">${vercel.warnings}</span>
+                    <span class="metric-value status ${vercel.warnings > 0 ? "status-warning" : "status-good"}">${vercel.warnings}</span>
                 </div>
             </div>
 
@@ -297,7 +313,7 @@ class SecurityDashboard {
                 </div>
                 <div class="metric">
                     <span class="metric-label">Outdated:</span>
-                    <span class="metric-value status ${deps.outdated.length > 0 ? 'status-warning' : 'status-good'}">${deps.outdated.length}</span>
+                    <span class="metric-value status ${deps.outdated.length > 0 ? "status-warning" : "status-good"}">${deps.outdated.length}</span>
                 </div>
             </div>
 
@@ -320,7 +336,9 @@ class SecurityDashboard {
             <div class="card">
                 <h3>🔧 Security Recommendations</h3>
                 <ul style="font-size: 0.9em; line-height: 1.6;">
-                    ${this.generateRecommendations().map(rec => `<li>${rec}</li>`).join('')}
+                    ${this.generateRecommendations()
+											.map((rec) => `<li>${rec}</li>`)
+											.join("")}
                 </ul>
             </div>
         </div>
@@ -331,38 +349,40 @@ class SecurityDashboard {
     </div>
 </body>
 </html>`;
-  }
+	}
 
-  generateRecommendations() {
-    const recommendations = [];
-    const vuln = this.reports.audit.metadata.vulnerabilities;
-    const custom = this.reports.custom.summary;
-    const deps = this.reports.dependencies;
+	generateRecommendations() {
+		const recommendations = [];
+		const vuln = this.reports.audit.metadata.vulnerabilities;
+		const custom = this.reports.custom.summary;
+		const deps = this.reports.dependencies;
 
-    if (vuln.critical > 0 || vuln.high > 0) {
-      recommendations.push('🚨 Address critical/high security vulnerabilities immediately');
-    }
+		if (vuln.critical > 0 || vuln.high > 0) {
+			recommendations.push(
+				"🚨 Address critical/high security vulnerabilities immediately",
+			);
+		}
 
-    if (custom.issues > 0) {
-      recommendations.push('🔧 Fix security issues found in custom checks');
-    }
+		if (custom.issues > 0) {
+			recommendations.push("🔧 Fix security issues found in custom checks");
+		}
 
-    if (deps.outdated.length > 0) {
-      recommendations.push('📦 Update outdated dependencies');
-    }
+		if (deps.outdated.length > 0) {
+			recommendations.push("📦 Update outdated dependencies");
+		}
 
-    if (recommendations.length === 0) {
-      recommendations.push('✅ All security checks passed - keep monitoring!');
-    }
+		if (recommendations.length === 0) {
+			recommendations.push("✅ All security checks passed - keep monitoring!");
+		}
 
-    return recommendations;
-  }
+		return recommendations;
+	}
 }
 
 // Run dashboard generation if executed directly
 if (require.main === module) {
-  const dashboard = new SecurityDashboard();
-  dashboard.generateDashboard().catch(console.error);
+	const dashboard = new SecurityDashboard();
+	dashboard.generateDashboard().catch(console.error);
 }
 
 module.exports = SecurityDashboard;

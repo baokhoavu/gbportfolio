@@ -1,12 +1,12 @@
-import React from "react"
-import PropTypes from "prop-types"
-import styled from "styled-components"
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
-import GlobalStateProvider from "../context/provider"
-import ContentWrapper from "../styles/contentWrapper.jsx"
-import Layout from "../components/layout"
-import SEO from "../components/seo"
-import { config } from "../../config"
+import GlobalStateProvider from "../context/provider";
+import ContentWrapper from "../styles/contentWrapper.jsx";
+import Layout from "../components/layout";
+import SEO from "../components/seo";
+import { config } from "../../config";
 
 const StyledSection = styled.section`
   width: 100%;
@@ -25,7 +25,7 @@ const StyledSection = styled.section`
     font-size: 1rem;
     margin-bottom: 1rem;
   }
-`
+`;
 
 const StyledContentWrapper = styled(ContentWrapper)`
   && {
@@ -35,52 +35,52 @@ const StyledContentWrapper = styled(ContentWrapper)`
     padding: 0;
     height: 100%;
   }
-`
+`;
 
 const Imprint = () => {
-  const globalState = {
-    isIntroDone: true,
-    darkMode: false,
-  }
+	const globalState = {
+		isIntroDone: true,
+		darkMode: false,
+	};
 
-  return (
-    <GlobalStateProvider initialState={globalState}>
-      <Layout>
-        <SEO
-          title={`Imprint - ${config.seoTitleSuffix}`}
-          meta={[{ name: "robots", content: "noindex" }]}
-        />
-        <StyledSection>
-          <StyledContentWrapper>
-            <h1 data-testid="heading">Imprint</h1>
-            <h2>Legal Information</h2>
-            <p>This is a portfolio website created by Baokhoa Vu.</p>
-            <h3>Contact</h3>
-            <p>Email: {config.site.email}</p>
-            <p>Website: {config.site.url}</p>
-          </StyledContentWrapper>
-        </StyledSection>
-      </Layout>
-    </GlobalStateProvider>
-  )
-}
+	return (
+		<GlobalStateProvider initialState={globalState}>
+			<Layout>
+				<SEO
+					title={`Imprint - ${config.seoTitleSuffix}`}
+					meta={[{ name: "robots", content: "noindex" }]}
+				/>
+				<StyledSection>
+					<StyledContentWrapper>
+						<h1 data-testid="heading">Imprint</h1>
+						<h2>Legal Information</h2>
+						<p>This is a portfolio website created by Baokhoa Vu.</p>
+						<h3>Contact</h3>
+						<p>Email: {config.site.email}</p>
+						<p>Website: {config.site.url}</p>
+					</StyledContentWrapper>
+				</StyledSection>
+			</Layout>
+		</GlobalStateProvider>
+	);
+};
 
 Imprint.propTypes = {
-  data: PropTypes.shape({
-    imprint: PropTypes.shape({
-      edges: PropTypes.arrayOf(
-        PropTypes.shape({
-          node: PropTypes.shape({
-            body: PropTypes.string.isRequired,
-            frontmatter: PropTypes.object.isRequired,
-          }).isRequired,
-        }).isRequired
-      ).isRequired,
-    }).isRequired,
-  }).isRequired,
-}
+	data: PropTypes.shape({
+		imprint: PropTypes.shape({
+			edges: PropTypes.arrayOf(
+				PropTypes.shape({
+					node: PropTypes.shape({
+						body: PropTypes.string.isRequired,
+						frontmatter: PropTypes.object.isRequired,
+					}).isRequired,
+				}).isRequired,
+			).isRequired,
+		}).isRequired,
+	}).isRequired,
+};
 
-export default Imprint
+export default Imprint;
 
 export const pageQuery = graphql`
   {
@@ -98,4 +98,4 @@ export const pageQuery = graphql`
       }
     }
   }
-`
+`;

@@ -1,19 +1,19 @@
-import React, { useRef, useContext, useEffect } from "react"
-import PropTypes from "prop-types"
-import styled from "styled-components"
-import { motion, useAnimation } from "framer-motion"
-import SplashScreen from "../splashScreen"
-import { useOnScreen } from "../../hooks/"
-import Context from "../../context/"
-import ContentWrapper from "../../styles/contentWrapper.jsx"
-import { siteData } from "../../data/siteData"
+import React, { useRef, useContext, useEffect } from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
+import { motion, useAnimation } from "framer-motion";
+import SplashScreen from "../splashScreen";
+import { useOnScreen } from "../../hooks/";
+import Context from "../../context/";
+import ContentWrapper from "../../styles/contentWrapper.jsx";
+import { siteData } from "../../data/siteData";
 
 const StyledSection = styled.section`
   width: 100%;
   height: auto;
   background: ${({ theme }) => theme.colors.background};
   margin-top: 4rem;
-`
+`;
 
 const StyledContentWrapper = styled(ContentWrapper)`
   && {
@@ -59,74 +59,74 @@ const StyledContentWrapper = styled(ContentWrapper)`
       }
     }
   }
-`
+`;
 
 const About = () => {
-  const { isIntroDone } = useContext(Context).state
-  const tControls = useAnimation()
-  const iControls = useAnimation()
+	const { isIntroDone } = useContext(Context).state;
+	const tControls = useAnimation();
+	const iControls = useAnimation();
 
-  // Required for animating the text content
-  const tRef = useRef()
-  const tOnScreen = useOnScreen(tRef)
+	// Required for animating the text content
+	const tRef = useRef();
+	const tOnScreen = useOnScreen(tRef);
 
-  // Required for animating the image
-  const iRef = useRef()
-  const iOnScreen = useOnScreen(iRef)
+	// Required for animating the image
+	const iRef = useRef();
+	const iOnScreen = useOnScreen(iRef);
 
-  // Start Animations after the splashScreen sequence is done
-  //   useEffect(() => {
-  //     const pageLoadSequence = async () => {
-  //       if (isIntroDone) {
-  //         if (tOnScreen) tControls.start({ opacity: 1, y: 0 })
-  //         if (iOnScreen) iControls.start({ opacity: 1, x: 0 })
-  //       }
-  //     }
-  //     pageLoadSequence()
-  //   }, [isIntroDone])
-  //   }, [isIntroDone, tControls, iControls, tOnScreen, iOnScreen])
+	// Start Animations after the splashScreen sequence is done
+	//   useEffect(() => {
+	//     const pageLoadSequence = async () => {
+	//       if (isIntroDone) {
+	//         if (tOnScreen) tControls.start({ opacity: 1, y: 0 })
+	//         if (iOnScreen) iControls.start({ opacity: 1, x: 0 })
+	//       }
+	//     }
+	//     pageLoadSequence()
+	//   }, [isIntroDone])
+	//   }, [isIntroDone, tControls, iControls, tOnScreen, iOnScreen])
 
-  // Only trigger animations if the intro is done or disabled
-  useEffect(() => {
-    if (isIntroDone) {
-      if (tOnScreen) tControls.start({ opacity: 1, y: 0 })
-      if (iOnScreen) iControls.start({ opacity: 1, x: 0 })
-    }
-  }, [isIntroDone, tControls, iControls, tOnScreen, iOnScreen])
+	// Only trigger animations if the intro is done or disabled
+	useEffect(() => {
+		if (isIntroDone) {
+			if (tOnScreen) tControls.start({ opacity: 1, y: 0 });
+			if (iOnScreen) iControls.start({ opacity: 1, x: 0 });
+		}
+	}, [isIntroDone, tControls, iControls, tOnScreen, iOnScreen]);
 
-  return (
-    <StyledSection id="about">
-      <StyledContentWrapper>
-        <motion.div
-          className="inner-wrapper"
-          ref={tRef}
-          initial={{ opacity: 0, y: 5 }}
-          animate={tControls}
-        >
-          <h3 className="section-title">{siteData.about.title}</h3>
-          <div className="text-content">
-            <p>{siteData.about.body}</p>
-          </div>
-        </motion.div>
-        <motion.div
-          className="image-content"
-          ref={iRef}
-          initial={{ opacity: 0, x: 5 }}
-          animate={iControls}
-        >
-          <img
-            className="about-author"
-            src={siteData.about.image}
-            alt="About author"
-          />
-        </motion.div>
-      </StyledContentWrapper>
-    </StyledSection>
-  )
-}
+	return (
+		<StyledSection id="about">
+			<StyledContentWrapper>
+				<motion.div
+					className="inner-wrapper"
+					ref={tRef}
+					initial={{ opacity: 0, y: 5 }}
+					animate={tControls}
+				>
+					<h3 className="section-title">{siteData.about.title}</h3>
+					<div className="text-content">
+						<p>{siteData.about.body}</p>
+					</div>
+				</motion.div>
+				<motion.div
+					className="image-content"
+					ref={iRef}
+					initial={{ opacity: 0, x: 5 }}
+					animate={iControls}
+				>
+					<img
+						className="about-author"
+						src={siteData.about.image}
+						alt="About author"
+					/>
+				</motion.div>
+			</StyledContentWrapper>
+		</StyledSection>
+	);
+};
 
 About.propTypes = {
-  // No props required - uses static data
-}
+	// No props required - uses static data
+};
 
-export default About
+export default About;

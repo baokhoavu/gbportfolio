@@ -1,6 +1,6 @@
-import React from "react"
-import PropTypes from "prop-types"
-import styled from "styled-components"
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
 import config from "../../config";
 
@@ -18,17 +18,17 @@ const StyledLogo = styled.div`
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
-`
+`;
 
 const Logo = ({ size, color }) => (
-  <StyledLogo color={color} size={size}>
-    {siteShortTitle}
-  </StyledLogo>
-)
+	<StyledLogo color={color} size={size}>
+		{siteShortTitle}
+	</StyledLogo>
+);
 
 Logo.propTypes = {
-  size: PropTypes.string,
-  color: PropTypes.string,
-}
+	size: PropTypes.string,
+	color: PropTypes.string,
+};
 
-export default Logo
+export default Logo;

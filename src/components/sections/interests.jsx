@@ -1,20 +1,20 @@
-import React, { useState, useEffect, useRef } from "react"
-import PropTypes from "prop-types"
-import styled from "styled-components"
-import { motion, useAnimation } from "framer-motion"
+import React, { useState, useEffect, useRef } from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
+import { motion, useAnimation } from "framer-motion";
 
-import { detectMobileAndTablet, isSSR } from "../../utils"
-import { useOnScreen } from "../../hooks/"
-import ContentWrapper from "../../styles/contentWrapper.jsx"
-import Button from "../../styles/button.jsx"
-import { siteData } from "../../data/siteData"
+import { detectMobileAndTablet, isSSR } from "../../utils";
+import { useOnScreen } from "../../hooks/";
+import ContentWrapper from "../../styles/contentWrapper.jsx";
+import Button from "../../styles/button.jsx";
+import { siteData } from "../../data/siteData";
 
 const StyledSection = styled.section`
   width: 100%;
   height: auto;
   background: ${({ theme }) => theme.colors.background};
   margin-top: 6rem;
-`
+`;
 
 const StyledContentWrapper = styled(ContentWrapper)`
   && {
@@ -38,7 +38,7 @@ const StyledContentWrapper = styled(ContentWrapper)`
       }
     }
   }
-`
+`;
 
 const StyledInterests = styled.div`
   display: grid;
@@ -62,7 +62,7 @@ const StyledInterests = styled.div`
   &::after {
     content: "";
     width: ${({ itemCount }) =>
-      Math.ceil(itemCount / 2) % 2 === 1 ? "17.125rem" : "2.5rem"};
+			Math.ceil(itemCount / 2) % 2 === 1 ? "17.125rem" : "2.5rem"};
   }
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
     grid-auto-flow: row;
@@ -108,81 +108,81 @@ const StyledInterests = styled.div`
       margin-right: 0.5rem;
     }
   }
-`
+`;
 
 const Interests = () => {
-  const { shownItems, interests } = siteData.interests
+	const { shownItems, interests } = siteData.interests;
 
-  const [shownInterests, setShownInterests] = useState(shownItems)
+	const [shownInterests, setShownInterests] = useState(shownItems);
 
-  const ref = useRef()
-  const onScreen = useOnScreen(ref)
+	const ref = useRef();
+	const onScreen = useOnScreen(ref);
 
-  const iControls = useAnimation()
-  const bControls = useAnimation()
+	const iControls = useAnimation();
+	const bControls = useAnimation();
 
-  useEffect(() => {
-    // If mobile or tablet, show all interests initially
-    // Otherwise interests.mdx will determine how many interests are shown
-    // (isSSR) is used to prevent error during gatsby build
-    if (!isSSR && detectMobileAndTablet(window.innerWidth)) {
-      setShownInterests(interests.length)
-    }
-  }, [interests])
+	useEffect(() => {
+		// If mobile or tablet, show all interests initially
+		// Otherwise interests.mdx will determine how many interests are shown
+		// (isSSR) is used to prevent error during gatsby build
+		if (!isSSR && detectMobileAndTablet(window.innerWidth)) {
+			setShownInterests(interests.length);
+		}
+	}, [interests]);
 
-  useEffect(() => {
-    const sequence = async () => {
-      if (onScreen) {
-        // i receives the value of the custom prop - can be used to stagger
-        // the animation of each "interest" element
-        await iControls.start(i => ({
-          opacity: 1,
-          scaleY: 1,
-          transition: { delay: i * 0.1 },
-        }))
-        await bControls.start({ opacity: 1, scaleY: 1 })
-      }
-    }
-    sequence()
-  }, [onScreen, shownInterests, iControls, bControls])
+	useEffect(() => {
+		const sequence = async () => {
+			if (onScreen) {
+				// i receives the value of the custom prop - can be used to stagger
+				// the animation of each "interest" element
+				await iControls.start((i) => ({
+					opacity: 1,
+					scaleY: 1,
+					transition: { delay: i * 0.1 },
+				}));
+				await bControls.start({ opacity: 1, scaleY: 1 });
+			}
+		};
+		sequence();
+	}, [onScreen, shownInterests, iControls, bControls]);
 
-  const showMoreItems = () => setShownInterests(shownInterests + 4)
+	const showMoreItems = () => setShownInterests(shownInterests + 4);
 
-  return (
-    <StyledSection id="interests">
-      <StyledContentWrapper>
-        <h3 className="section-title">{siteData.interests.title}</h3>
-        <StyledInterests itemCount={interests.length} ref={ref}>
-          {interests.slice(0, shownInterests).map(({ name, icon }, key) => (
-            <motion.div
-              className="interest"
-              key={key}
-              custom={key}
-              initial={{ opacity: 0, scaleY: 0 }}
-              animate={iControls}
-            >
-              <img className="icon" src={icon} alt={name} /> {name}
-            </motion.div>
-          ))}
-          {shownInterests < interests.length && (
-            <motion.div initial={{ opacity: 0, scaleY: 0 }} animate={bControls}>
-              <Button
-                onClick={() => showMoreItems()}
-                type="button"
-                textAlign="left"
-              >
-                + Load more
-              </Button>
-            </motion.div>
-          )}
-        </StyledInterests>
-      </StyledContentWrapper>
-    </StyledSection>
-  )
-}
+	return (
+		<StyledSection id="interests">
+			<StyledContentWrapper>
+				<h3 className="section-title">{siteData.interests.title}</h3>
+				<StyledInterests itemCount={interests.length} ref={ref}>
+					{interests.slice(0, shownInterests).map(({ name, icon }, key) => (
+						<motion.div
+							className="interest"
+							key={key}
+							custom={key}
+							initial={{ opacity: 0, scaleY: 0 }}
+							animate={iControls}
+						>
+							<img className="icon" src={icon} alt={name} /> {name}
+						</motion.div>
+					))}
+					{shownInterests < interests.length && (
+						<motion.div initial={{ opacity: 0, scaleY: 0 }} animate={bControls}>
+							<Button
+								onClick={() => showMoreItems()}
+								type="button"
+								textAlign="left"
+							>
+								+ Load more
+							</Button>
+						</motion.div>
+					)}
+				</StyledInterests>
+			</StyledContentWrapper>
+		</StyledSection>
+	);
+};
 
 Interests.propTypes = {
-  // No props required - uses static data
-}
+	// No props required - uses static data
+};
 
-export default Interests
+export default Interests;

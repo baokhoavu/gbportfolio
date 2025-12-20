@@ -1,16 +1,16 @@
-import React, { useEffect, useContext } from "react"
-import PropTypes from "prop-types"
-import styled from "styled-components"
-import { motion, useAnimation } from "framer-motion"
+import React, { useEffect, useContext } from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
+import { motion, useAnimation } from "framer-motion";
 
-import Context from "../../context/"
-import ContentWrapper from "../../styles/contentWrapper.jsx"
-import Underlining from "../../styles/underlining.jsx"
-import Social from "../social"
-import SplashScreen from "../splashScreen"
-import { lightTheme, darkTheme } from "../../styles/theme.jsx"
-import { siteData } from "../../data/siteData"
-import Vid from "../../assets/city.gif"
+import Context from "../../context/";
+import ContentWrapper from "../../styles/contentWrapper.jsx";
+import Underlining from "../../styles/underlining.jsx";
+import Social from "../social";
+import SplashScreen from "../splashScreen";
+import { lightTheme, darkTheme } from "../../styles/theme.jsx";
+import { siteData } from "../../data/siteData";
+import Vid from "../../assets/city.gif";
 
 const StyledSection = styled.section`
 	width: 100%;
@@ -53,7 +53,7 @@ const StyledSection = styled.section`
 		0% { background-position: 0 0; }
 		100% { background-position: -300px 0; }
 	}
-`
+`;
 
 const StyledContentWrapper = styled(ContentWrapper)`
   && {
@@ -96,92 +96,92 @@ const StyledContentWrapper = styled(ContentWrapper)`
       margin-bottom: 2rem;
     }
   }
-`
+`;
 
-const AnimatedUnderlining = motion.custom(Underlining)
+const AnimatedUnderlining = motion.custom(Underlining);
 
 const Hero = () => {
-  const { isIntroDone, darkMode } = useContext(Context).state
+	const { isIntroDone, darkMode } = useContext(Context).state;
 
-  // Controls to orchestrate animations of greetings, emoji, social profiles, underlining
-  const gControls = useAnimation()
-  const eControls = useAnimation()
-  const sControls = useAnimation()
-  const uControls = useAnimation()
+	// Controls to orchestrate animations of greetings, emoji, social profiles, underlining
+	const gControls = useAnimation();
+	const eControls = useAnimation();
+	const sControls = useAnimation();
+	const uControls = useAnimation();
 
-  // Start Animations after the splashScreen sequence is done
-  useEffect(() => {
-    const pageLoadSequence = async () => {
-      if (isIntroDone) {
-        eControls.start({
-          rotate: [0, -10, 12, -10, 9, 0, 0, 0, 0, 0, 0],
-          transition: { duration: 2.5, loop: 3, repeatDelay: 1 },
-        })
-        await gControls.start({
-          opacity: 1,
-          y: 0,
-          transition: { delay: 0.4 },
-        })
-        await sControls.start({
-          opacity: 1,
-          x: 0,
-        })
-        // Animate underlining to hover state
-        await uControls.start({
-          boxShadow: `inset 0 -2rem 0 ${
-            darkMode ? darkTheme.colors.secondary : lightTheme.colors.secondary
-          }`,
-          transition: { delay: 0.4, ease: "circOut" },
-        })
-      }
-    }
-    pageLoadSequence()
-  }, [isIntroDone, darkMode, eControls, gControls, sControls, uControls])
+	// Start Animations after the splashScreen sequence is done
+	useEffect(() => {
+		const pageLoadSequence = async () => {
+			if (isIntroDone) {
+				eControls.start({
+					rotate: [0, -10, 12, -10, 9, 0, 0, 0, 0, 0, 0],
+					transition: { duration: 2.5, loop: 3, repeatDelay: 1 },
+				});
+				await gControls.start({
+					opacity: 1,
+					y: 0,
+					transition: { delay: 0.4 },
+				});
+				await sControls.start({
+					opacity: 1,
+					x: 0,
+				});
+				// Animate underlining to hover state
+				await uControls.start({
+					boxShadow: `inset 0 -2rem 0 ${
+						darkMode ? darkTheme.colors.secondary : lightTheme.colors.secondary
+					}`,
+					transition: { delay: 0.4, ease: "circOut" },
+				});
+			}
+		};
+		pageLoadSequence();
+	}, [isIntroDone, darkMode, eControls, gControls, sControls, uControls]);
 
-  return (
-    <StyledSection id="hero">
-      {!isIntroDone && <SplashScreen />}
-      <StyledContentWrapper>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={gControls}
-          data-testid="animated-heading"
-        >
-          <h1 className="title">
-            <div className="greetings">
-              {siteData.hero.greetings}
-              <motion.div
-                animate={eControls}
-                style={{ originX: 0.7, originY: 0.7 }}
-              >
-                <img
-                  className="emoji"
-                  src={siteData.hero.icon}
-                  alt="Hero icon"
-                />
-              </motion.div>
-            </div>
-          </h1>
-          <h2 className="subtitle">
-            <AnimatedUnderlining animate={uControls} big>
-              {siteData.hero.subtitlePrefix}
-            </AnimatedUnderlining>{" "}
-            {siteData.hero.subtitle}
-          </h2>
-          <div className="description">
-            <p>{siteData.hero.description || "Welcome to my portfolio!"}</p>
-          </div>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, x: 20 }} animate={sControls}>
-          <Social fontSize=".95rem" padding=".3rem 1.25rem" width="auto" />
-        </motion.div>
-      </StyledContentWrapper>
-    </StyledSection>
-  )
-}
+	return (
+		<StyledSection id="hero">
+			{!isIntroDone && <SplashScreen />}
+			<StyledContentWrapper>
+				<motion.div
+					initial={{ opacity: 0, y: 20 }}
+					animate={gControls}
+					data-testid="animated-heading"
+				>
+					<h1 className="title">
+						<div className="greetings">
+							{siteData.hero.greetings}
+							<motion.div
+								animate={eControls}
+								style={{ originX: 0.7, originY: 0.7 }}
+							>
+								<img
+									className="emoji"
+									src={siteData.hero.icon}
+									alt="Hero icon"
+								/>
+							</motion.div>
+						</div>
+					</h1>
+					<h2 className="subtitle">
+						<AnimatedUnderlining animate={uControls} big>
+							{siteData.hero.subtitlePrefix}
+						</AnimatedUnderlining>{" "}
+						{siteData.hero.subtitle}
+					</h2>
+					<div className="description">
+						<p>{siteData.hero.description || "Welcome to my portfolio!"}</p>
+					</div>
+				</motion.div>
+				<motion.div initial={{ opacity: 0, x: 20 }} animate={sControls}>
+					<Social fontSize=".95rem" padding=".3rem 1.25rem" width="auto" />
+				</motion.div>
+			</StyledContentWrapper>
+		</StyledSection>
+	);
+};
 
 Hero.propTypes = {
-  // No props required - uses static data
-}
+	// No props required - uses static data
+};
 
-export default Hero
+export default Hero;

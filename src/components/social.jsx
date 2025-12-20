@@ -1,11 +1,11 @@
-import React, { useContext } from "react"
-import PropTypes from "prop-types"
-import styled from "styled-components"
+import React, { useContext } from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
-import Context from "../context"
-import Icon from "./icons"
-import { lightTheme, darkTheme } from "../styles/theme.jsx"
-import { socialMedia } from "../../config"
+import Context from "../context";
+import Icon from "./icons";
+import { lightTheme, darkTheme } from "../styles/theme.jsx";
+import { socialMedia } from "../../config";
 
 const StyledSocialWrapper = styled.div`
   display: grid;
@@ -66,7 +66,7 @@ const StyledSocialWrapper = styled.div`
       margin-right: 1rem;
     }
   }
-`
+`;
 
 const StyledSocialProfile = styled.a`
   width: ${({ width }) => (width ? width : "auto")};
@@ -99,50 +99,50 @@ const StyledSocialProfile = styled.a`
     margin-right: 0.5rem;
     margin-bottom: -0.05rem;
   }
-`
+`;
 
 const Social = ({ width, padding, fontSize, fontWeight, withIcon }) => {
-  const { darkMode } = useContext(Context).state
+	const { darkMode } = useContext(Context).state;
 
-  return (
-    <StyledSocialWrapper itemCount={socialMedia.length}>
-      {socialMedia.map(({ name, url }, key) => {
-        return (
-          <StyledSocialProfile
-            key={key}
-            href={url}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            aria-label={name}
-            width={width}
-            padding={padding}
-            fontSize={fontSize}
-            fontWeight={fontWeight}
-          >
-            {withIcon ? (
-              <Icon
-                name={name}
-                color={
-                  darkMode
-                    ? darkTheme.colors.primary
-                    : lightTheme.colors.primary
-                }
-              />
-            ) : null}{" "}
-            {name}
-          </StyledSocialProfile>
-        )
-      })}
-    </StyledSocialWrapper>
-  )
-}
+	return (
+		<StyledSocialWrapper itemCount={socialMedia.length}>
+			{socialMedia.map(({ name, url }, key) => {
+				return (
+					<StyledSocialProfile
+						key={key}
+						href={url}
+						target="_blank"
+						rel="nofollow noopener noreferrer"
+						aria-label={name}
+						width={width}
+						padding={padding}
+						fontSize={fontSize}
+						fontWeight={fontWeight}
+					>
+						{withIcon ? (
+							<Icon
+								name={name}
+								color={
+									darkMode
+										? darkTheme.colors.primary
+										: lightTheme.colors.primary
+								}
+							/>
+						) : null}{" "}
+						{name}
+					</StyledSocialProfile>
+				);
+			})}
+		</StyledSocialWrapper>
+	);
+};
 
 Social.propTypes = {
-  width: PropTypes.string,
-  padding: PropTypes.string,
-  fontSize: PropTypes.string,
-  fontWeight: PropTypes.string,
-  withIcon: PropTypes.bool,
-}
+	width: PropTypes.string,
+	padding: PropTypes.string,
+	fontSize: PropTypes.string,
+	fontWeight: PropTypes.string,
+	withIcon: PropTypes.bool,
+};
 
-export default Social
+export default Social;

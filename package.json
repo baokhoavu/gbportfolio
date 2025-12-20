@@ -1,75 +1,75 @@
 {
-  "name": "bao-portfolio-vite",
-  "description": "A clean and modern one-page portfolio using React, Vite, and MDX",
-  "version": "1.0.0",
-  "author": "baokhoa vu <baokhoadev@gmail>",
-  "dependencies": {
-    "@mdx-js/react": "^3.0.1",
-    "@unpic/react": "^1.0.2",
-    "framer-motion": "^11.5.4",
-    "prop-types": "^15.8.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-helmet": "^6.1.0",
-    "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^6.26.1",
-    "react-visibility-sensor": "^5.1.1",
-    "styled-components": "^6.1.19"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^1.9.3",
-    "@mdx-js/rollup": "^3.0.1",
-    "@testing-library/jest-dom": "^6.5.0",
-    "@testing-library/react": "^16.0.1",
-    "@types/react": "^18.3.7",
-    "@types/react-dom": "^18.3.0",
-    "@types/styled-components": "^5.1.36",
-    "@vitejs/plugin-react": "^4.3.1",
-    "audit-ci": "^7.1.0",
-    "autoprefixer": "^10.4.19",
-    "jsdom": "^24.1.1",
-    "postcss": "^8.4.40",
-    "tailwindcss": "^3.4.7",
-    "vite": "^7.3.0",
-    "vite-plugin-checker": "^0.7.2",
-    "vite-plugin-pwa": "^1.2.0",
-    "vitest": "^4.0.16"
-  },
-  "keywords": [
-    "portfolio",
-    "minimal",
-    "animations",
-    "dark-mode",
-    "PWA",
-    "vite",
-    "react"
-  ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "scripts": {
-    "build": "npm run security:check || echo 'Security check skipped' && vite build",
-    "build:vercel": "npm run security:check:vercel && vite build",
-    "dev": "vite dev",
-    "preview": "vite preview",
-    "lint": "biome check .",
-    "lint:fix": "biome check . --write",
-    "format": "biome format . --write",
-    "security:audit": "audit-ci --config audit-ci.json || npm audit --audit-level moderate",
-    "security:check": "npm run security:audit",
-    "security:check:vercel": "node scripts/vercel-security-check.js",
-    "security:dashboard": "node scripts/security-dashboard.js",
-    "test": "vitest",
-    "test:ui": "vitest --ui",
-    "test:run": "vitest run",
-    "test:security": "npm run security:check && npm run test:run"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal"
-  },
-  "bugs": {
-    "url": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal/issues"
-  }
+	"name": "bao-portfolio-vite",
+	"description": "A clean and modern one-page portfolio using React, Vite, and MDX",
+	"version": "1.0.0",
+	"author": "baokhoa vu <baokhoadev@gmail>",
+	"dependencies": {
+		"@mdx-js/react": "^3.0.1",
+		"@unpic/react": "^1.0.2",
+		"framer-motion": "^11.5.4",
+		"prop-types": "^15.8.1",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"react-helmet": "^6.1.0",
+		"react-helmet-async": "^2.0.5",
+		"react-router-dom": "^6.26.1",
+		"react-visibility-sensor": "^5.1.1",
+		"styled-components": "^6.1.19"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.3",
+		"@mdx-js/rollup": "^3.0.1",
+		"@testing-library/jest-dom": "^6.5.0",
+		"@testing-library/react": "^16.0.1",
+		"@types/react": "^18.3.7",
+		"@types/react-dom": "^18.3.0",
+		"@types/styled-components": "^5.1.36",
+		"@vitejs/plugin-react": "^4.3.1",
+		"audit-ci": "^7.1.0",
+		"autoprefixer": "^10.4.19",
+		"jsdom": "^24.1.1",
+		"postcss": "^8.4.40",
+		"tailwindcss": "^3.4.7",
+		"vite": "^7.3.0",
+		"vite-plugin-checker": "^0.7.2",
+		"vite-plugin-pwa": "^1.2.0",
+		"vitest": "^4.0.16"
+	},
+	"keywords": [
+		"portfolio",
+		"minimal",
+		"animations",
+		"dark-mode",
+		"PWA",
+		"vite",
+		"react"
+	],
+	"license": "MIT",
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"scripts": {
+		"build": "npm run security:check || echo 'Security check skipped' && vite build",
+		"build:vercel": "npm run security:check:vercel && vite build",
+		"dev": "vite dev",
+		"preview": "vite preview",
+		"lint": "biome check .",
+		"lint:fix": "biome check . --write",
+		"format": "biome format . --write",
+		"security:audit": "audit-ci --config audit-ci.json || npm audit --audit-level moderate",
+		"security:check": "npm run security:audit",
+		"security:check:vercel": "node scripts/vercel-security-check.js",
+		"security:dashboard": "node scripts/security-dashboard.js",
+		"test": "vitest",
+		"test:ui": "vitest --ui",
+		"test:run": "vitest run",
+		"test:security": "npm run security:check && npm run test:run"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal"
+	},
+	"bugs": {
+		"url": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal/issues"
+	}
 }
