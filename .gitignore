@@ -68,6 +68,12 @@ typings/
 # dotenv environment variable files
 .env*
 
+# Security reports and generated files
+security-report.json
+vercel-security-report.json
+audit-results.json
+security-dashboard.html
+
 # gatsby files
 .cache/
 public

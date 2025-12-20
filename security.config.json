@@ -1,0 +1,58 @@
+{
+  "name": "Gbportfolio Security Configuration",
+  "version": "1.0.0",
+  "description": "Security configuration and policies for Gbportfolio",
+  "security": {
+    "dependencyAudit": {
+      "enabled": true,
+      "level": "high",
+      "failOnVulnerabilities": true
+    },
+    "codeAnalysis": {
+      "enabled": true,
+      "rules": {
+        "noDangerousHtml": true,
+        "noEval": true,
+        "noInnerHtml": true,
+        "noScriptInjection": true,
+        "secureHeaders": true
+      }
+    },
+    "buildSecurity": {
+      "enabled": true,
+      "checks": {
+        "subresourceIntegrity": false,
+        "contentSecurityPolicy": true,
+        "xssProtection": true
+      }
+    },
+    "runtimeSecurity": {
+      "enabled": true,
+      "features": {
+        "helmet": true,
+        "cors": true,
+        "rateLimiting": false
+      }
+    }
+  },
+  "monitoring": {
+    "errorReporting": {
+      "enabled": false,
+      "provider": "sentry"
+    },
+    "performanceMonitoring": {
+      "enabled": false,
+      "provider": "web-vitals"
+    }
+  },
+  "compliance": {
+    "gdpr": {
+      "enabled": false,
+      "cookieConsent": false
+    },
+    "accessibility": {
+      "enabled": true,
+      "level": "AA"
+    }
+  }
+}

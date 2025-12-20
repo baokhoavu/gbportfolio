@@ -1,0 +1,19 @@
+{
+  "low": true,
+  "moderate": true,
+  "high": true,
+  "critical": true,
+  "allowlist": [],
+  "path-allowlist": [],
+  "ignore-dev-dependencies": false,
+  "retry": {
+    "count": 3,
+    "delay": 1000
+  },
+  "report": {
+    "type": "full",
+    "path": "./security-audit-report.json"
+  },
+  "output-format": "text",
+  "summary": true
+}

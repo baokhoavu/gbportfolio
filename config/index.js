@@ -1,12 +1,13 @@
-module.exports = {
+import { config } from '../src/utils/config.jsx'
+
+const defaultConfig = {
   //-- SITE SETTINGS -----
   author: "@BaokhoaVu",
-  siteTitle: "Bao Gatsby Portfolio",
+  siteTitle: config.site.title,
   siteShortTitle: "BV", // Used as logo text in header, footer, and splash screen
   siteHeader: "content/male.jpg",
-  siteDescription:
-    "A modern one-page portfolio with a clean yet expressive design.",
-  siteUrl: "https://gatsby-starter-portfolio-minimal.netlify.app/",
+  siteDescription: config.site.description,
+  siteUrl: config.site.url,
   siteLanguage: "en_US",
   siteIcon: "content/favicon.png", // Relative to gatsby-config file
   seoTitleSuffix: "Portfolio Minimal", // SEO title syntax will be e.g. "Imprint - {seoTitleSuffix}"
@@ -39,17 +40,8 @@ module.exports = {
     },
   },
   fonts: {
-    primary: "Roboto, Arial, sans-serif",
+    primary: "Arial, sans-serif",
   },
-
-  //-- ARTICLES SECTION SETTINGS -----
-  // You can create your own Medium feed with this rss to json converter: https://rss2json.com/
-  // To access your Medium RSS feed, just replace this url with your username: https://medium.com/feed/@{yourname}
-  mediumRssFeed:
-    "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fmedium.com%2Ffeed%2F%40konstantinmuenster",
-  // rssFeed: "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.theguardian.com%2Finternational%2Frss",
-
-  shownArticles: 3,
 
   //-- SOCIAL MEDIA SETTINGS -----
   // There are icons available for the following platforms:
@@ -57,11 +49,11 @@ module.exports = {
   socialMedia: [
     {
       name: "Linkedin",
-      url: "https://www.linkedin.com/in/baokhoadvu/",
+      url: config.social.linkedin,
     },
     {
       name: "Github",
-      url: "https://github.com/baokhoavu",
+      url: config.social.github,
     },
   ],
 
@@ -97,3 +89,9 @@ module.exports = {
     },
   ],
 }
+
+export default defaultConfig
+
+// Named exports for individual properties
+export const { navLinks, footerLinks, socialMedia } = defaultConfig
+export { config } from '../src/utils/config.jsx'
