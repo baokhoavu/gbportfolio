@@ -3,7 +3,7 @@ import { sharedPreferences } from "../styles/theme";
 // breakpoints.lg needs to be cleaned and parsed since it is a string like '1200px'
 export const detectMobileAndTablet = (windowWidth) =>
 	windowWidth <
-	parseInt(sharedPreferences.breakpoints.lg.match(/\d+/gi).join(""));
+	Number.parseInt(sharedPreferences.breakpoints.lg.match(/\d+/gi).join(""));
 
 // detect server-side-rendering
 export const isSSR = typeof window === "undefined";

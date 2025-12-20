@@ -1,9 +1,9 @@
 import React from "react";
 import styled from "styled-components";
 
-import GlobalStateProvider from "../context/provider";
 import Layout from "../components/layout";
 import SEO from "../components/seo";
+import GlobalStateProvider from "../context/provider";
 import ContentWrapper from "../styles/contentWrapper.jsx";
 
 const StyledSection = styled.section`

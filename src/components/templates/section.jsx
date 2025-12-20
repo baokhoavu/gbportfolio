@@ -1,8 +1,8 @@
 // SECTION TEMPLATE
 // If you want to add more sections to your page, you can use this component as a template
 
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 import styled from "styled-components";
 
 import ContentWrapper from "../styles/contentWrapper.jsx";

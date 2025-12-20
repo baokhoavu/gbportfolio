@@ -1,12 +1,12 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 import styled from "styled-components";
 
-import GlobalStateProvider from "../context/provider";
-import ContentWrapper from "../styles/contentWrapper.jsx";
+import { config } from "../../config";
 import Layout from "../components/layout";
 import SEO from "../components/seo";
-import { config } from "../../config";
+import GlobalStateProvider from "../context/provider";
+import ContentWrapper from "../styles/contentWrapper.jsx";
 
 const StyledSection = styled.section`
   width: 100%;

@@ -1,16 +1,16 @@
-import React, { useState, useEffect, useRef, useContext } from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
-import VisibilitySensor from "react-visibility-sensor";
 import { motion } from "framer-motion";
+import PropTypes from "prop-types";
+import React, { useState, useEffect, useRef, useContext } from "react";
+import VisibilitySensor from "react-visibility-sensor";
+import styled from "styled-components";
 
-import { useOnScreen } from "../../hooks";
-import Context from "../../context";
-import ContentWrapper from "../../styles/contentWrapper.jsx";
-import Underlining from "../../styles/underlining.jsx";
-import Button from "../../styles/button.jsx";
 import Icon from "../../components/icons";
-import { lightTheme, darkTheme } from "../../styles/theme.jsx";
+import Context from "../../context";
+import { useOnScreen } from "../../hooks";
+import Button from "../../styles/button.jsx";
+import ContentWrapper from "../../styles/contentWrapper.jsx";
+import { darkTheme, lightTheme } from "../../styles/theme.jsx";
+import Underlining from "../../styles/underlining.jsx";
 
 const StyledSection = styled.section`
   width: 100%;
@@ -228,13 +228,13 @@ const Projects = ({ content }) => {
 		setVisibleProject(1);
 		// required for animations: set visibility for all projects to
 		// "false" initially
-		let initial = {};
-		projects.forEach((project) => {
+		const initial = {};
+		for (const project of projects) {
 			initial[project.node.frontmatter.position] = false;
-		});
+		}
 		setOnScreen(initial);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [projects]);
 
 	// Required for animating the title
 	const tRef = useRef();

@@ -1,5 +1,5 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
 const Xing = ({ color }) => {
 	return (
@@ -7,6 +7,7 @@ const Xing = ({ color }) => {
 			version="1.1"
 			xmlns="http://www.w3.org/2000/svg"
 			role="img"
+			aria-label="Xing"
 			fill={color}
 			x="0px"
 			y="0px"

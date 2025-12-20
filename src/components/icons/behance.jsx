@@ -1,11 +1,12 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
 const Behance = ({ color }) => {
 	return (
 		<svg
 			version="1.1"
 			role="img"
+			aria-label="Behance"
 			fill={color}
 			xmlns="http://www.w3.org/2000/svg"
 			x="0px"
@@ -35,21 +36,21 @@ const Behance = ({ color }) => {
 		L378.062,225.73z"
 				/>
 			</g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
-			<g></g>
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
+			<g />
 		</svg>
 	);
 };

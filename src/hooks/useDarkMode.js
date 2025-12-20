@@ -1,4 +1,4 @@
-import { useEffect, useContext } from "react";
+import { useContext, useEffect } from "react";
 
 import Context from "../context";
 
@@ -16,7 +16,7 @@ const useDarkMode = () => {
 			}
 		};
 
-		if (window.matchMedia && window.matchMedia(darkScheme).matches) {
+		if (window.matchMedia?.(darkScheme).matches) {
 			setState({ ...state, darkMode: true });
 		}
 
@@ -27,7 +27,7 @@ const useDarkMode = () => {
 		};
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [setState, state]);
 
 	return state.darkMode;
 };

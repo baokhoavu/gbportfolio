@@ -1,5 +1,4 @@
-define(["exports"], function (t) {
-	"use strict";
+define(["exports"], (t) => {
 	try {
 		self["workbox:core:7.3.0"] && _();
 	} catch (t) {}
@@ -15,7 +14,7 @@ define(["exports"], function (t) {
 	try {
 		self["workbox:routing:7.3.0"] && _();
 	} catch (t) {}
-	const n = (t) => (t && "object" == typeof t ? t : { handle: t });
+	const n = (t) => (t && "object" === typeof t ? t : { handle: t });
 	class i {
 		constructor(t, e, s = "GET") {
 			(this.handler = n(e)), (this.match = t), (this.method = s);
@@ -46,38 +45,38 @@ define(["exports"], function (t) {
 		}
 		addFetchListener() {
 			self.addEventListener("fetch", (t) => {
-				const { request: e } = t,
-					s = this.handleRequest({ request: e, event: t });
+				const { request: e } = t;
+				const s = this.handleRequest({ request: e, event: t });
 				s && t.respondWith(s);
 			});
 		}
 		addCacheListener() {
 			self.addEventListener("message", (t) => {
 				if (t.data && "CACHE_URLS" === t.data.type) {
-					const { payload: e } = t.data,
-						s = Promise.all(
-							e.urlsToCache.map((e) => {
-								"string" == typeof e && (e = [e]);
-								const s = new Request(...e);
-								return this.handleRequest({ request: s, event: t });
-							}),
-						);
+					const { payload: e } = t.data;
+					const s = Promise.all(
+						e.urlsToCache.map((e) => {
+							"string" === typeof e && (e = [e]);
+							const s = new Request(...e);
+							return this.handleRequest({ request: s, event: t });
+						}),
+					);
 					t.waitUntil(s),
-						t.ports && t.ports[0] && s.then(() => t.ports[0].postMessage(!0));
+						t.ports?.[0] && s.then(() => t.ports[0].postMessage(!0));
 				}
 			});
 		}
 		handleRequest({ request: t, event: e }) {
 			const s = new URL(t.url, location.href);
 			if (!s.protocol.startsWith("http")) return;
-			const n = s.origin === location.origin,
-				{ params: i, route: r } = this.findMatchingRoute({
-					event: e,
-					request: t,
-					sameOrigin: n,
-					url: s,
-				});
-			let o = r && r.handler;
+			const n = s.origin === location.origin;
+			const { params: i, route: r } = this.findMatchingRoute({
+				event: e,
+				request: t,
+				sameOrigin: n,
+				url: s,
+			});
+			let o = r?.handler;
 			const c = t.method;
 			if ((!o && this.i.has(c) && (o = this.i.get(c)), !o)) return;
 			let a;
@@ -86,7 +85,7 @@ define(["exports"], function (t) {
 			} catch (t) {
 				a = Promise.reject(t);
 			}
-			const h = r && r.catchHandler;
+			const h = r?.catchHandler;
 			return (
 				a instanceof Promise &&
 					(this.o || h) &&
@@ -118,7 +117,7 @@ define(["exports"], function (t) {
 						(i = o),
 						((Array.isArray(i) && 0 === i.length) ||
 							(o.constructor === Object && 0 === Object.keys(o).length) ||
-							"boolean" == typeof o) &&
+							"boolean" === typeof o) &&
 							(i = void 0),
 						{ route: r, params: i }
 					);
@@ -151,11 +150,11 @@ define(["exports"], function (t) {
 	);
 	function h(t, e, n) {
 		let o;
-		if ("string" == typeof t) {
+		if ("string" === typeof t) {
 			const s = new URL(t, location.href);
 			o = new i(({ url: t }) => t.href === s.href, e, n);
 		} else if (t instanceof RegExp) o = new r(t, e, n);
-		else if ("function" == typeof t) o = new i(t, e, n);
+		else if ("function" === typeof t) o = new i(t, e, n);
 		else {
 			if (!(t instanceof i))
 				throw new s("unsupported-route-type", {
@@ -168,16 +167,16 @@ define(["exports"], function (t) {
 		return a().registerRoute(o), o;
 	}
 	const u = {
-			googleAnalytics: "googleAnalytics",
-			precache: "precache-v2",
-			prefix: "workbox",
-			runtime: "runtime",
-			suffix: "undefined" != typeof registration ? registration.scope : "",
-		},
-		l = (t) =>
-			[u.prefix, t, u.suffix].filter((t) => t && t.length > 0).join("-"),
-		f = (t) => t || l(u.precache),
-		w = (t) => t || l(u.runtime);
+		googleAnalytics: "googleAnalytics",
+		precache: "precache-v2",
+		prefix: "workbox",
+		runtime: "runtime",
+		suffix: "undefined" !== typeof registration ? registration.scope : "",
+	};
+	const l = (t) =>
+		[u.prefix, t, u.suffix].filter((t) => t && t.length > 0).join("-");
+	const f = (t) => t || l(u.precache);
+	const w = (t) => t || l(u.runtime);
 	function d(t, e) {
 		const s = e();
 		return t.waitUntil(s), s;
@@ -187,7 +186,7 @@ define(["exports"], function (t) {
 	} catch (t) {}
 	function p(t) {
 		if (!t) throw new s("add-to-cache-list-unexpected-type", { entry: t });
-		if ("string" == typeof t) {
+		if ("string" === typeof t) {
 			const e = new URL(t, location.href);
 			return { cacheKey: e.href, url: e.href };
 		}
@@ -197,8 +196,8 @@ define(["exports"], function (t) {
 			const t = new URL(n, location.href);
 			return { cacheKey: t.href, url: t.href };
 		}
-		const i = new URL(n, location.href),
-			r = new URL(n, location.href);
+		const i = new URL(n, location.href);
+		const r = new URL(n, location.href);
 		return (
 			i.searchParams.set("__WB_REVISION__", e),
 			{ cacheKey: i.href, url: r.href }
@@ -247,28 +246,28 @@ define(["exports"], function (t) {
 		}
 		if (n !== self.location.origin)
 			throw new s("cross-origin-copy-response", { origin: n });
-		const i = t.clone(),
-			r = {
-				headers: new Headers(i.headers),
-				status: i.status,
-				statusText: i.statusText,
-			},
-			o = e ? e(r) : r,
-			c = (function () {
-				if (void 0 === R) {
-					const t = new Response("");
-					if ("body" in t)
-						try {
-							new Response(t.body), (R = !0);
-						} catch (t) {
-							R = !1;
-						}
-					R = !1;
-				}
-				return R;
-			})()
-				? i.body
-				: await i.blob();
+		const i = t.clone();
+		const r = {
+			headers: new Headers(i.headers),
+			status: i.status,
+			statusText: i.statusText,
+		};
+		const o = e ? e(r) : r;
+		const c = (() => {
+			if (void 0 === R) {
+				const t = new Response("");
+				if ("body" in t)
+					try {
+						new Response(t.body), (R = !0);
+					} catch (t) {
+						R = !1;
+					}
+				R = !1;
+			}
+			return R;
+		})()
+			? i.body
+			: await i.blob();
 		return new Response(c, o);
 	}
 	function v(t, e) {
@@ -288,7 +287,7 @@ define(["exports"], function (t) {
 		self["workbox:strategies:7.3.0"] && _();
 	} catch (t) {}
 	function L(t) {
-		return "string" == typeof t ? new Request(t) : t;
+		return "string" === typeof t ? new Request(t) : t;
 	}
 	class b {
 		constructor(t, e) {
@@ -348,16 +347,16 @@ define(["exports"], function (t) {
 			}
 		}
 		async fetchAndCachePut(t) {
-			const e = await this.fetch(t),
-				s = e.clone();
+			const e = await this.fetch(t);
+			const s = e.clone();
 			return this.waitUntil(this.cachePut(t, s)), e;
 		}
 		async cacheMatch(t) {
 			const e = L(t);
 			let s;
-			const { cacheName: n, matchOptions: i } = this.l,
-				r = await this.getCacheKey(e, "read"),
-				o = Object.assign(Object.assign({}, i), { cacheName: n });
+			const { cacheName: n, matchOptions: i } = this.l;
+			const r = await this.getCacheKey(e, "read");
+			const o = Object.assign(Object.assign({}, i), { cacheName: n });
 			s = await caches.match(r, o);
 			for (const t of this.iterateCallbacks("cachedResponseWillBeUsed"))
 				s =
@@ -372,7 +371,7 @@ define(["exports"], function (t) {
 		}
 		async cachePut(t, e) {
 			const n = L(t);
-			var i;
+			let i;
 			await ((i = 0), new Promise((t) => setTimeout(t, i)));
 			const r = await this.getCacheKey(n, "write");
 			if (!e)
@@ -384,30 +383,30 @@ define(["exports"], function (t) {
 							"",
 						)),
 				});
-			var o;
+			let o;
 			const c = await this.q(e);
 			if (!c) return !1;
-			const { cacheName: a, matchOptions: h } = this.l,
-				u = await self.caches.open(a),
-				l = this.hasCallback("cacheDidUpdate"),
-				f = l
-					? await (async function (t, e, s, n) {
-							const i = v(e.url, s);
-							if (e.url === i) return t.match(e, n);
-							const r = Object.assign(Object.assign({}, n), {
-									ignoreSearch: !0,
-								}),
-								o = await t.keys(e, r);
-							for (const e of o) if (i === v(e.url, s)) return t.match(e, n);
-						})(u, r.clone(), ["__WB_REVISION__"], h)
-					: null;
+			const { cacheName: a, matchOptions: h } = this.l;
+			const u = await self.caches.open(a);
+			const l = this.hasCallback("cacheDidUpdate");
+			const f = l
+				? await (async (t, e, s, n) => {
+						const i = v(e.url, s);
+						if (e.url === i) return t.match(e, n);
+						const r = Object.assign(Object.assign({}, n), {
+							ignoreSearch: !0,
+						});
+						const o = await t.keys(e, r);
+						for (const e of o) if (i === v(e.url, s)) return t.match(e, n);
+					})(u, r.clone(), ["__WB_REVISION__"], h)
+				: null;
 			try {
 				await u.put(r, l ? c.clone() : c);
 			} catch (t) {
 				if (t instanceof Error)
 					throw (
 						("QuotaExceededError" === t.name &&
-							(await (async function () {
+							(await (async () => {
 								for (const t of U) await t();
 							})()),
 						t)
@@ -449,12 +448,12 @@ define(["exports"], function (t) {
 		}
 		*iterateCallbacks(t) {
 			for (const e of this.l.plugins)
-				if ("function" == typeof e[t]) {
-					const s = this.v.get(e),
-						n = (n) => {
-							const i = Object.assign(Object.assign({}, n), { state: s });
-							return e[t](i);
-						};
+				if ("function" === typeof e[t]) {
+					const s = this.v.get(e);
+					const n = (n) => {
+						const i = Object.assign(Object.assign({}, n), { state: s });
+						return e[t](i);
+					};
 					yield n;
 				}
 		}
@@ -462,11 +461,11 @@ define(["exports"], function (t) {
 			return this.R.push(t), t;
 		}
 		async doneWaiting() {
-			for (; this.R.length; ) {
-				const t = this.R.splice(0),
-					e = (await Promise.allSettled(t)).find(
-						(t) => "rejected" === t.status,
-					);
+			while (this.R.length) {
+				const t = this.R.splice(0);
+				const e = (await Promise.allSettled(t)).find(
+					(t) => "rejected" === t.status,
+				);
 				if (e) throw e.reason;
 			}
 		}
@@ -474,8 +473,8 @@ define(["exports"], function (t) {
 			this.p.resolve(null);
 		}
 		async q(t) {
-			let e = t,
-				s = !1;
+			let e = t;
+			let s = !1;
 			for (const t of this.iterateCallbacks("cacheWillUpdate"))
 				if (
 					((e =
@@ -504,11 +503,12 @@ define(["exports"], function (t) {
 		}
 		handleAll(t) {
 			t instanceof FetchEvent && (t = { event: t, request: t.request });
-			const e = t.event,
-				s = "string" == typeof t.request ? new Request(t.request) : t.request,
-				n = "params" in t ? t.params : void 0,
-				i = new b(this, { event: e, request: s, params: n }),
-				r = this.U(i, s, e);
+			const e = t.event;
+			const s =
+				"string" === typeof t.request ? new Request(t.request) : t.request;
+			const n = "params" in t ? t.params : void 0;
+			const i = new b(this, { event: e, request: s, params: n });
+			const r = this.U(i, s, e);
 			return [r, this.L(r, i, s, e)];
 		}
 		async U(t, e, n) {
@@ -528,7 +528,8 @@ define(["exports"], function (t) {
 			return i;
 		}
 		async L(t, e, s, n) {
-			let i, r;
+			let i;
+			let r;
 			try {
 				i = await t;
 			} catch (r) {}
@@ -580,9 +581,9 @@ define(["exports"], function (t) {
 					url: t.url,
 				});
 			{
-				const s = i.integrity,
-					r = t.integrity,
-					o = !r || r === s;
+				const s = i.integrity;
+				const r = t.integrity;
+				const o = !r || r === s;
 				(n = await e.fetch(
 					new Request(t, { integrity: "no-cors" !== t.mode ? r || s : void 0 }),
 				)),
@@ -604,8 +605,8 @@ define(["exports"], function (t) {
 			return n;
 		}
 		P() {
-			let t = null,
-				e = 0;
+			let t = null;
+			let e = 0;
 			for (const [s, n] of this.plugins.entries())
 				n !== E.copyRedirectedCacheableResponsesPlugin &&
 					(n === E.defaultPrecacheCacheabilityPlugin && (t = s),
@@ -653,17 +654,17 @@ define(["exports"], function (t) {
 		addToCacheList(t) {
 			const e = [];
 			for (const n of t) {
-				"string" == typeof n
+				"string" === typeof n
 					? e.push(n)
 					: n && void 0 === n.revision && e.push(n.url);
-				const { cacheKey: t, url: i } = p(n),
-					r = "string" != typeof n && n.revision ? "reload" : "default";
+				const { cacheKey: t, url: i } = p(n);
+				const r = "string" !== typeof n && n.revision ? "reload" : "default";
 				if (this.j.has(i) && this.j.get(i) !== t)
 					throw new s("add-to-cache-list-conflicting-entries", {
 						firstEntry: this.j.get(i),
 						secondEntry: t,
 					});
-				if ("string" != typeof n && n.integrity) {
+				if ("string" !== typeof n && n.integrity) {
 					if (this.K.has(t) && this.K.get(t) !== n.integrity)
 						throw new s("add-to-cache-list-conflicting-integrities", {
 							url: i,
@@ -681,13 +682,13 @@ define(["exports"], function (t) {
 				const e = new y();
 				this.strategy.plugins.push(e);
 				for (const [e, s] of this.j) {
-					const n = this.K.get(s),
-						i = this.k.get(e),
-						r = new Request(e, {
-							integrity: n,
-							cache: i,
-							credentials: "same-origin",
-						});
+					const n = this.K.get(s);
+					const i = this.k.get(e);
+					const r = new Request(e, {
+						integrity: n,
+						cache: i,
+						credentials: "same-origin",
+					});
 					await Promise.all(
 						this.strategy.handleAll({
 							params: { cacheKey: s },
@@ -702,10 +703,10 @@ define(["exports"], function (t) {
 		}
 		activate(t) {
 			return d(t, async () => {
-				const t = await self.caches.open(this.strategy.cacheName),
-					e = await t.keys(),
-					s = new Set(this.j.values()),
-					n = [];
+				const t = await self.caches.open(this.strategy.cacheName);
+				const e = await t.keys();
+				const s = new Set(this.j.values());
+				const n = [];
 				for (const i of e) s.has(i.url) || (await t.delete(i), n.push(i.url));
 				return { deletedURLs: n };
 			});
@@ -724,8 +725,8 @@ define(["exports"], function (t) {
 			return this.K.get(t);
 		}
 		async matchPrecache(t) {
-			const e = t instanceof Request ? t.url : t,
-				s = this.getCacheKeyForURL(e);
+			const e = t instanceof Request ? t.url : t;
+			const s = this.getCacheKeyForURL(e);
 			if (s) {
 				return (await self.caches.open(this.strategy.cacheName)).match(s);
 			}
@@ -757,7 +758,7 @@ define(["exports"], function (t) {
 				) {
 					const r = new URL(t, location.href);
 					(r.hash = ""), yield r.href;
-					const o = (function (t, e = []) {
+					const o = ((t, e = []) => {
 						for (const s of [...t.searchParams.keys()])
 							e.some((t) => t.test(s)) && t.searchParams.delete(s);
 						return t;
@@ -794,7 +795,7 @@ define(["exports"], function (t) {
 			return !!this.M.some((t) => t.test(s));
 		}
 	}),
-		(t.cleanupOutdatedCaches = function () {
+		(t.cleanupOutdatedCaches = () => {
 			self.addEventListener("activate", (t) => {
 				const e = f();
 				t.waitUntil(
@@ -808,17 +809,15 @@ define(["exports"], function (t) {
 				);
 			});
 		}),
-		(t.clientsClaim = function () {
+		(t.clientsClaim = () => {
 			self.addEventListener("activate", () => self.clients.claim());
 		}),
-		(t.createHandlerBoundToURL = function (t) {
-			return N().createHandlerBoundToURL(t);
-		}),
-		(t.precacheAndRoute = function (t, e) {
-			!(function (t) {
+		(t.createHandlerBoundToURL = (t) => N().createHandlerBoundToURL(t)),
+		(t.precacheAndRoute = (t, e) => {
+			!((t) => {
 				N().precache(t);
 			})(t),
-				(function (t) {
+				((t) => {
 					const e = N();
 					h(new P(e, t));
 				})(e);

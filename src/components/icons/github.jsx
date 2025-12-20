@@ -1,11 +1,12 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
 const Github = ({ color }) => {
 	return (
 		<svg
 			version="1.1"
 			role="img"
+			aria-label="Github"
 			fill={color}
 			xmlns="http://www.w3.org/2000/svg"
 			x="0px"

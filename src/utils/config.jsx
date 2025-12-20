@@ -5,7 +5,7 @@
 export const config = {
 	// Development Configuration
 	dev: {
-		port: parseInt(import.meta.env.VITE_DEV_PORT) || 5173,
+		port: Number.parseInt(import.meta.env.VITE_DEV_PORT) || 5173,
 		host: import.meta.env.VITE_DEV_HOST || "localhost",
 	},
 

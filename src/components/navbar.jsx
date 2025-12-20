@@ -59,7 +59,7 @@ const Navbar = () => {
 		<StyledNav>
 			{menu.map(({ name, url }, key) => {
 				return (
-					<Link className="nav-link" key={key} to={url}>
+					<Link className="nav-link" key={url} to={url}>
 						{name}
 					</Link>
 				);

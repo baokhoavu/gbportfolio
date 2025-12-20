@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
 import { motion, useAnimation } from "framer-motion";
+import PropTypes from "prop-types";
+import React, { useState, useEffect, useRef } from "react";
+import styled from "styled-components";
 
-import { detectMobileAndTablet, isSSR } from "../../utils";
-import { useOnScreen } from "../../hooks/";
-import ContentWrapper from "../../styles/contentWrapper.jsx";
-import Button from "../../styles/button.jsx";
 import { siteData } from "../../data/siteData";
+import { useOnScreen } from "../../hooks/";
+import Button from "../../styles/button.jsx";
+import ContentWrapper from "../../styles/contentWrapper.jsx";
+import { detectMobileAndTablet, isSSR } from "../../utils";
 
 const StyledSection = styled.section`
   width: 100%;
@@ -144,7 +144,7 @@ const Interests = () => {
 			}
 		};
 		sequence();
-	}, [onScreen, shownInterests, iControls, bControls]);
+	}, [onScreen, iControls, bControls]);
 
 	const showMoreItems = () => setShownInterests(shownInterests + 4);
 
@@ -156,7 +156,7 @@ const Interests = () => {
 					{interests.slice(0, shownInterests).map(({ name, icon }, key) => (
 						<motion.div
 							className="interest"
-							key={key}
+							key={name}
 							custom={key}
 							initial={{ opacity: 0, scaleY: 0 }}
 							animate={iControls}

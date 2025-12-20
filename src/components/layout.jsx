@@ -1,9 +1,9 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
 import { useDarkMode } from "../hooks";
-import Header from "./header";
 import Footer from "./footer";
+import Header from "./header";
 
 const Layout = ({ children }) => {
 	// Enables dark mode if the user's OS has an active dark theme

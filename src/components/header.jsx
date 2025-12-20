@@ -1,14 +1,14 @@
+import { motion, useAnimation } from "framer-motion";
 import React, { useState, useEffect, useContext } from "react";
 import Helmet from "react-helmet";
 import styled from "styled-components";
-import { motion, useAnimation } from "framer-motion";
 
 import Context from "../context";
-import { detectMobileAndTablet, isSSR } from "../utils/";
 import ContentWrapper from "../styles/contentWrapper.jsx";
+import { detectMobileAndTablet, isSSR } from "../utils/";
 import Logo from "./logo";
-import Sidebar from "./sidebar";
 import Navbar from "./navbar";
+import Sidebar from "./sidebar";
 
 const StyledHeader = motion.custom(styled.header`
   width: 100%;
@@ -87,7 +87,7 @@ const Header = () => {
 		// Add event listener to update windowWidth in state
 		window.addEventListener("resize", handleWindowSizeChange);
 		return () => window.removeEventListener("resize", handleWindowSizeChange);
-	}, [windowWidth]);
+	}, []);
 
 	// Required for animation - start after the splashScreen sequence is done
 	const controls = useAnimation();

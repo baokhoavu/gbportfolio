@@ -1,7 +1,7 @@
-// Test setup file for Vite + Vitest
-import { expect, afterEach } from "vitest";
-import { cleanup } from "@testing-library/react";
 import * as matchers from "@testing-library/jest-dom/matchers";
+import { cleanup } from "@testing-library/react";
+// Test setup file for Vite + Vitest
+import { afterEach, expect } from "vitest";
 
 // Extend expect with jest-dom matchers
 expect.extend(matchers);

@@ -1,5 +1,5 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 import styled from "styled-components";
 
 import { navLinks } from "../../config";
@@ -80,7 +80,7 @@ const Sidebar = ({ open, setOpen }) => {
 					{menu.map(({ name, url }, key) => (
 						<Link
 							className="nav-link"
-							key={key}
+							key={url}
 							to={url}
 							onClick={() => setOpen(!open)}
 						>

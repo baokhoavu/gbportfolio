@@ -1,12 +1,12 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
-import IconXing from "./xing";
-import IconLinkedIn from "./linkedin";
-import IconMedium from "./medium";
-import IconGitHub from "./github";
 import IconBehance from "./behance";
 import IconExternal from "./external";
+import IconGitHub from "./github";
+import IconLinkedIn from "./linkedin";
+import IconMedium from "./medium";
+import IconXing from "./xing";
 
 // Utility function to grab Icons by name
 const Icon = ({ name, color }) => {

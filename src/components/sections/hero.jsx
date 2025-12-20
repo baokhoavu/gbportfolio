@@ -1,16 +1,16 @@
-import React, { useEffect, useContext } from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
 import { motion, useAnimation } from "framer-motion";
+import PropTypes from "prop-types";
+import React, { useEffect, useContext } from "react";
+import styled from "styled-components";
 
+import Vid from "../../assets/city.gif";
 import Context from "../../context/";
+import { siteData } from "../../data/siteData";
 import ContentWrapper from "../../styles/contentWrapper.jsx";
+import { darkTheme, lightTheme } from "../../styles/theme.jsx";
 import Underlining from "../../styles/underlining.jsx";
 import Social from "../social";
 import SplashScreen from "../splashScreen";
-import { lightTheme, darkTheme } from "../../styles/theme.jsx";
-import { siteData } from "../../data/siteData";
-import Vid from "../../assets/city.gif";
 
 const StyledSection = styled.section`
 	width: 100%;

@@ -5,9 +5,9 @@
  * This script runs security checks before Vercel deployment
  */
 
-const fs = require("fs");
-const path = require("path");
-const { execSync } = require("child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+const { execSync } = require("node:child_process");
 
 class VercelSecurityChecker {
 	constructor() {
@@ -112,19 +112,15 @@ class VercelSecurityChecker {
 			const config = JSON.parse(fs.readFileSync(vercelConfigPath, "utf8"));
 
 			// Check for security headers
-			const hasSecurityHeaders =
-				config.headers &&
-				config.headers.some(
-					(header) =>
-						header.headers &&
-						header.headers.some((h) =>
-							[
-								"X-Frame-Options",
-								"X-Content-Type-Options",
-								"Content-Security-Policy",
-							].includes(h.key),
-						),
-				);
+			const hasSecurityHeaders = config.headers?.some((header) =>
+				header.headers?.some((h) =>
+					[
+						"X-Frame-Options",
+						"X-Content-Type-Options",
+						"Content-Security-Policy",
+					].includes(h.key),
+				),
+			);
 
 			if (!hasSecurityHeaders) {
 				this.warnings.push({
@@ -135,12 +131,9 @@ class VercelSecurityChecker {
 			}
 
 			// Check for HTTPS redirects
-			const hasHttpsRedirects =
-				config.redirects &&
-				config.redirects.some(
-					(redirect) =>
-						redirect.source && redirect.source.startsWith("http://"),
-				);
+			const hasHttpsRedirects = config.redirects?.some((redirect) =>
+				redirect.source?.startsWith("http://"),
+			);
 
 			if (hasHttpsRedirects) {
 				this.warnings.push({
@@ -197,7 +190,7 @@ class VercelSecurityChecker {
 						this.errors.push({
 							type: "dependencies",
 							severity: "high",
-							message: `Security vulnerabilities detected in dependencies`,
+							message: "Security vulnerabilities detected in dependencies",
 						});
 					}
 				} catch (parseError) {

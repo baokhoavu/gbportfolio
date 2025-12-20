@@ -1,7 +1,7 @@
-import React, { useRef } from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
 import { motion } from "framer-motion";
+import PropTypes from "prop-types";
+import React, { useRef } from "react";
+import styled from "styled-components";
 
 import { useOnScreen } from "../../hooks";
 import ContentWrapper from "../../styles/contentWrapper.jsx";

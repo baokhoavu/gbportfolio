@@ -1,8 +1,8 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
 import mdx from "@mdx-js/rollup";
-import { VitePWA } from "vite-plugin-pwa";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 import checker from "vite-plugin-checker";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
 	plugins: [

@@ -1,10 +1,10 @@
-import React, { useEffect, useContext } from "react";
-import styled from "styled-components";
-import Helmet from "react-helmet";
 import { motion, useAnimation } from "framer-motion";
+import React, { useEffect, useContext } from "react";
+import Helmet from "react-helmet";
+import styled from "styled-components";
 
-import { lightTheme, darkTheme } from "../styles/theme.jsx";
 import Context from "../context/";
+import { darkTheme, lightTheme } from "../styles/theme.jsx";
 import Logo from "./logo";
 
 const StyledSplashScreen = styled(motion.div)`

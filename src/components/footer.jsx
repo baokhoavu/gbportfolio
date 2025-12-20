@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
 import styled from "styled-components";
 
-import ContentWrapper from "../styles/contentWrapper.jsx";
-import Context from "../context";
-import Logo from "./logo";
-import { lightTheme, darkTheme } from "../styles/theme.jsx";
 import { footerLinks } from "../../config";
+import Context from "../context";
+import ContentWrapper from "../styles/contentWrapper.jsx";
+import { darkTheme, lightTheme } from "../styles/theme.jsx";
+import Logo from "./logo";
 
 const StyledFooter = styled.footer`
   width: 100%;
@@ -60,7 +60,7 @@ const Footer = () => {
 				</Link>
 				<div className="footer-links" data-testid="footer-links">
 					{footerLinks.map(({ name, url }, key) => (
-						<StyledLink key={key} to={url} $darkMode={darkMode}>
+						<StyledLink key={url} to={url} $darkMode={darkMode}>
 							{name}
 						</StyledLink>
 					))}

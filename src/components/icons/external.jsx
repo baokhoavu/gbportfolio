@@ -1,5 +1,5 @@
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
 const External = ({ color }) => {
 	return (
@@ -9,6 +9,7 @@ const External = ({ color }) => {
 			x="0px"
 			y="0px"
 			role="img"
+			aria-label="External"
 			fill={color}
 			width="194.818px"
 			height="194.818px"

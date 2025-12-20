@@ -9,7 +9,7 @@ const defaultConfig = {
 	siteDescription: config.site.description,
 	siteUrl: config.site.url,
 	siteLanguage: "en_US",
-  siteIcon: "content/favicon.png", // Relative to config file
+	siteIcon: "content/favicon.png", // Relative to config file
 	seoTitleSuffix: "Portfolio Minimal", // SEO title syntax will be e.g. "Imprint - {seoTitleSuffix}"
 
 	// -- THEME SETTINGS -----

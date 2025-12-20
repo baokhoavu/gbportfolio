@@ -1,11 +1,11 @@
-import React, { useContext } from "react";
 import PropTypes from "prop-types";
+import React, { useContext } from "react";
 import styled from "styled-components";
 
-import Context from "../context";
-import Icon from "./icons";
-import { lightTheme, darkTheme } from "../styles/theme.jsx";
 import { socialMedia } from "../../config";
+import Context from "../context";
+import { darkTheme, lightTheme } from "../styles/theme.jsx";
+import Icon from "./icons";
 
 const StyledSocialWrapper = styled.div`
   display: grid;
@@ -109,7 +109,7 @@ const Social = ({ width, padding, fontSize, fontWeight, withIcon }) => {
 			{socialMedia.map(({ name, url }, key) => {
 				return (
 					<StyledSocialProfile
-						key={key}
+						key={url}
 						href={url}
 						target="_blank"
 						rel="nofollow noopener noreferrer"
