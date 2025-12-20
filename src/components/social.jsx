@@ -10,7 +10,7 @@ import Icon from "./icons";
 const StyledSocialWrapper = styled.div`
   display: grid;
   /* Calculate columns, depending on how many profiles there are */
-  grid-template-columns: repeat(${({ itemCount }) => itemCount + 1}, auto);
+  grid-template-columns: repeat(${({ $itemCount }) => $itemCount + 1}, auto);
   justify-content: start;
   justify-items: start;
 
@@ -69,7 +69,7 @@ const StyledSocialWrapper = styled.div`
 `;
 
 const StyledSocialProfile = styled.a`
-  width: ${({ width }) => (width ? width : "auto")};
+  width: ${({ $width }) => ($width ? $width : "auto")};
   height: auto;
   background: ${({ theme }) => theme.colors.background};
   background: linear-gradient(
@@ -81,9 +81,9 @@ const StyledSocialProfile = styled.a`
   background-position: right bottom;
   border-radius: ${({ theme }) => theme.borderRadius};
   border: 0.125rem solid ${({ theme }) => theme.colors.primary};
-  padding: ${({ padding }) => (padding ? padding : ".3rem 1.25rem")};
+  padding: ${({ $padding }) => ($padding ? $padding : ".3rem 1.25rem")};
   transition: all 0.1s ease-out;
-  font-size: ${({ fontSize }) => (fontSize ? fontSize : "1rem")};
+  font-size: ${({ $fontSize }) => ($fontSize ? $fontSize : "1rem")};
   font-weight: 500;
   color: ${({ theme }) => theme.colors.primary};
   &:hover {
@@ -105,7 +105,7 @@ const Social = ({ width, padding, fontSize, fontWeight, withIcon }) => {
 	const { darkMode } = useContext(Context).state;
 
 	return (
-		<StyledSocialWrapper itemCount={socialMedia.length}>
+		<StyledSocialWrapper $itemCount={socialMedia.length}>
 			{socialMedia.map(({ name, url }, key) => {
 				return (
 					<StyledSocialProfile
@@ -114,10 +114,10 @@ const Social = ({ width, padding, fontSize, fontWeight, withIcon }) => {
 						target="_blank"
 						rel="nofollow noopener noreferrer"
 						aria-label={name}
-						width={width}
-						padding={padding}
-						fontSize={fontSize}
-						fontWeight={fontWeight}
+						$width={width}
+						$padding={padding}
+						$fontSize={fontSize}
+						$fontWeight={fontWeight}
 					>
 						{withIcon ? (
 							<Icon

@@ -44,7 +44,7 @@ const StyledInterests = styled.div`
   display: grid;
   /* Calculate how many columns are needed, depending on interests count */
   grid-template-columns: repeat(
-    ${({ itemCount }) => Math.ceil(itemCount / 2)},
+    ${({ $itemCount }) => Math.ceil($itemCount / 2)},
     15.625rem
   );
   grid-template-rows: repeat(2, auto);
@@ -152,7 +152,7 @@ const Interests = () => {
 		<StyledSection id="interests">
 			<StyledContentWrapper>
 				<h3 className="section-title">{siteData.interests.title}</h3>
-				<StyledInterests itemCount={interests.length} ref={ref}>
+				<StyledInterests $itemCount={interests.length} ref={ref}>
 					{interests.slice(0, shownInterests).map(({ name, icon }, key) => (
 						<motion.div
 							className="interest"

@@ -1,6 +1,7 @@
 import { motion, useAnimation } from "framer-motion";
 import React, { useState, useEffect, useContext } from "react";
 import Helmet from "react-helmet";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 import Context from "../context";
@@ -10,11 +11,11 @@ import Logo from "./logo";
 import Navbar from "./navbar";
 import Sidebar from "./sidebar";
 
-const StyledHeader = motion.custom(styled.header`
+const StyledHeader = styled(motion.header)`
   width: 100%;
   height: ${({ theme }) => theme.headerHeight};
   background: ${({ theme }) => theme.colors.background};
-`);
+`;
 
 const StyledContentWrapper = styled(ContentWrapper)`
   && {

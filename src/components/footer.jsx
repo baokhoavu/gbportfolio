@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 import { footerLinks } from "../../config";
@@ -10,10 +11,10 @@ import Logo from "./logo";
 const StyledFooter = styled.footer`
   width: 100%;
   height: ${({ theme }) => theme.footerHeight};
-  background: ${({ theme, darkMode }) =>
-		darkMode ? theme.colors.background : theme.colors.primary};
-  border-top: ${({ theme, darkMode }) =>
-		darkMode ? `3px solid ${theme.colors.boxShadowHover}` : null};
+  background: ${({ theme, $darkMode }) =>
+		$darkMode ? theme.colors.background : theme.colors.primary};
+  border-top: ${({ theme, $darkMode }) =>
+		$darkMode ? `3px solid ${theme.colors.boxShadowHover}` : null};
   margin-top: 10rem;
 `;
 
@@ -48,7 +49,7 @@ const StyledLink = styled(Link)`
 const Footer = () => {
 	const { darkMode } = useContext(Context).state;
 	return (
-		<StyledFooter darkMode={darkMode}>
+		<StyledFooter $darkMode={darkMode}>
 			<StyledContentWrapper>
 				<Link to="/" aria-label="home">
 					<Logo

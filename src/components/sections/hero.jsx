@@ -98,7 +98,7 @@ const StyledContentWrapper = styled(ContentWrapper)`
   }
 `;
 
-const AnimatedUnderlining = motion.custom(Underlining);
+const AnimatedUnderlining = motion.create(Underlining);
 
 const Hero = () => {
 	const { isIntroDone, darkMode } = useContext(Context).state;
@@ -163,7 +163,7 @@ const Hero = () => {
 						</div>
 					</h1>
 					<h2 className="subtitle">
-						<AnimatedUnderlining animate={uControls} big>
+						<AnimatedUnderlining animate={uControls} $big>
 							{siteData.hero.subtitlePrefix}
 						</AnimatedUnderlining>{" "}
 						{siteData.hero.subtitle}

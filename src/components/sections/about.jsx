@@ -4,9 +4,10 @@ import React, { useRef, useContext, useEffect } from "react";
 import styled from "styled-components";
 import Context from "../../context/";
 import { siteData } from "../../data/siteData";
-import { useOnScreen } from "../../hooks/";
+import useOnScreen from "../../hooks/useOnScreen";
 import ContentWrapper from "../../styles/contentWrapper.jsx";
 import SplashScreen from "../splashScreen";
+
 
 const StyledSection = styled.section`
   width: 100%;

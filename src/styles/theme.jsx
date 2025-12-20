@@ -1,4 +1,6 @@
-const { colors, fonts } = require("../../config");
+import defaultConfig from "../../config";
+
+const { colors, fonts } = defaultConfig;
 
 export const sharedPreferences = {
 	fonts: fonts,

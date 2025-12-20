@@ -199,8 +199,10 @@ const StyledProject = styled(motion.div)`
 
 const Projects = ({ content }) => {
 	const { darkMode } = useContext(Context).state;
-	const sectionDetails = content[0].node;
-	const projects = content.slice(1, content.length);
+	const sectionDetails = {
+		frontmatter: { title: "Projects", buttonVisible: false },
+	};
+	const projects = content;
 
 	// visibleProject is needed to show which project is currently
 	// being viewed in the horizontal slider on mobile and tablet
@@ -230,7 +232,7 @@ const Projects = ({ content }) => {
 		// "false" initially
 		const initial = {};
 		for (const project of projects) {
-			initial[project.node.frontmatter.position] = false;
+			initial[project.position] = false;
 		}
 		setOnScreen(initial);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -267,7 +269,7 @@ const Projects = ({ content }) => {
 				</motion.div>
 				<div className="projects">
 					{projects.map((project) => {
-						const { body, frontmatter } = project.node;
+						const { description: body, ...frontmatter } = project;
 						return (
 							<VisibilitySensor
 								key={frontmatter.position}
@@ -276,6 +278,7 @@ const Projects = ({ content }) => {
 								minTopValue={100}
 							>
 								<StyledProject
+                  key={frontmatter.position}
 									position={frontmatter.position}
 									variants={pVariants}
 									animate={
@@ -284,18 +287,18 @@ const Projects = ({ content }) => {
 								>
 									<div className="details">
 										<div className="title">{frontmatter.title}</div>
-										<MDXRenderer>{body}</MDXRenderer>
+										<p>{body}</p>
 										<div className="tags">
-											{frontmatter.tags.map((tag) => (
-												<Underlining key={tag} highlight>
+											{frontmatter.tags?.map((tag) => (
+												<Underlining key={tag} $highlight>
 													{tag}
 												</Underlining>
 											))}
 										</div>
 										<div className="links">
-											{frontmatter.external && (
+											{frontmatter.demo && (
 												<a
-													href={frontmatter.external}
+													href={frontmatter.demo}
 													target="_blank"
 													rel="nofollow noopener noreferrer"
 													aria-label="External Link"
@@ -331,12 +334,13 @@ const Projects = ({ content }) => {
 									</div>
 									{/* If image in viewport changes, update state accordingly */}
 									<VisibilitySensor
+										key={frontmatter.position}
 										onChange={() => setVisibleProject(frontmatter.position)}
 									>
-										<Img
+										{/* <Img
 											className="screenshot"
 											fluid={frontmatter.screenshot.childImageSharp.fluid}
-										/>
+										/> */}
 									</VisibilitySensor>
 								</StyledProject>
 							</VisibilitySensor>
@@ -365,14 +369,7 @@ const Projects = ({ content }) => {
 };
 
 Projects.propTypes = {
-	content: PropTypes.arrayOf(
-		PropTypes.shape({
-			node: PropTypes.shape({
-				body: PropTypes.string.isRequired,
-				frontmatter: PropTypes.object.isRequired,
-			}).isRequired,
-		}).isRequired,
-	).isRequired,
+	content: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 export default Projects;

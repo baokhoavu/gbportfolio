@@ -65,37 +65,6 @@ const Imprint = () => {
 	);
 };
 
-Imprint.propTypes = {
-	data: PropTypes.shape({
-		imprint: PropTypes.shape({
-			edges: PropTypes.arrayOf(
-				PropTypes.shape({
-					node: PropTypes.shape({
-						body: PropTypes.string.isRequired,
-						frontmatter: PropTypes.object.isRequired,
-					}).isRequired,
-				}).isRequired,
-			).isRequired,
-		}).isRequired,
-	}).isRequired,
-};
+Imprint.propTypes = {};
 
 export default Imprint;
-
-export const pageQuery = graphql`
-  {
-    imprint: allMdx(filter: { fileAbsolutePath: { regex: "/imprint/" } }) {
-      edges {
-        node {
-          body
-          frontmatter {
-            title
-            seoTitle
-            useSeoTitleSuffix
-            useSplashScreen
-          }
-        }
-      }
-    }
-  }
-`;

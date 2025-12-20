@@ -4,21 +4,14 @@ import React from "react";
 const Xing = ({ color }) => {
 	return (
 		<svg
-			version="1.1"
-			xmlns="http://www.w3.org/2000/svg"
 			role="img"
 			aria-label="Xing"
 			fill={color}
-			x="0px"
-			y="0px"
-			viewBox="250 -250 1000 1000"
+			viewBox="0 0 24 24"
+			width="24"
+			height="24"
 		>
-			<g>
-				<path
-					d="M862.8,740L643.7,355.8L983.8-240h229L872.6,355.8L1091.8,740H862.8z M503.1,443.7l170.1-280L545.6-60.9H329.7
-            l127.5,224.6l-170.1,280H503.1z"
-				/>
-			</g>
+			<path d="M18.901 1.153h3.68l-7.83 8.545 7.83 8.545h-3.68l-7.83-8.545 7.83-8.545zM1 1.153h3.68l7.83 8.545-7.83 8.545H1l7.83-8.545L1 1.153z" />
 		</svg>
 	);
 };

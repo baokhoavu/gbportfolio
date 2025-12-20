@@ -12,7 +12,7 @@ const siteMetadata = {
 	siteUrl: "https://your-portfolio.com",
 };
 
-const SEO = ({ description, lang, meta, title }) => {
+const SEO = ({ description = "", lang = "en", meta = [], title }) => {
 	const metaDescription = description || siteMetadata.description;
 
 	return (
@@ -77,12 +77,6 @@ SEO.propTypes = {
 	description: PropTypes.string,
 	meta: PropTypes.array,
 	lang: PropTypes.string,
-};
-
-SEO.defaultProps = {
-	lang: "en",
-	meta: [],
-	description: "",
 };
 
 export default SEO;

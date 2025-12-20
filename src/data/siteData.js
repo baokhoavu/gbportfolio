@@ -32,6 +32,16 @@ export const siteData = {
 	},
 	projects: [
 		{
+			node: {
+				frontmatter: {
+					title: "Projects",
+					buttonVisible: true,
+					buttonUrl: "/projects",
+					buttonText: "View All Projects",
+				},
+			},
+		},
+		{
 			title: "KristeeNAJS",
 			description:
 				"A modern e-commerce platform built with Next.js and Snipcart",
@@ -74,9 +84,12 @@ export const siteData = {
 		},
 	],
 	contact: {
-		title: "Contact",
-		name: "Baokhoa Vu",
-		email: config.contact.email,
-		profileImage: "/content/male.png",
+		frontmatter: {
+			title: "Contact",
+			name: "Baokhoa Vu",
+			email: config.contact.email,
+			profileImage: "/content/male.png",
+		},
+		body: "Feel free to reach out to me for any inquiries or collaborations.",
 	},
 };

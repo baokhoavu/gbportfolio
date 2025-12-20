@@ -58,7 +58,7 @@ const StyledContentWrapper = styled(ContentWrapper)`
 `;
 
 const Contact = ({ content }) => {
-	const { body, frontmatter } = content[0].node;
+	const { body, frontmatter } = content[0];
 
 	// Required for animation
 	const ref = useRef();
@@ -77,17 +77,18 @@ const Contact = ({ content }) => {
 		>
 			<StyledContentWrapper>
 				<h3>{frontmatter.title}</h3>
-				<MDXRenderer>{body}</MDXRenderer>
+				<p>{body}</p>
 				<div className="profile">
-					<Img
+					<img
 						className="avatar"
-						fluid={frontmatter.profileImage.childImageSharp.fluid}
+						src={frontmatter.profileImage}
+						alt="Profile"
 					/>
 					<div className="details">
 						<strong>{frontmatter.name}</strong>
 						<br />
 						<a href={`mailto:${frontmatter.email}`}>
-							<Underlining highlight>{frontmatter.email}</Underlining>
+							<Underlining $highlight>{frontmatter.email}</Underlining>
 						</a>
 					</div>
 				</div>
@@ -98,14 +99,7 @@ const Contact = ({ content }) => {
 };
 
 Contact.propTypes = {
-	content: PropTypes.arrayOf(
-		PropTypes.shape({
-			node: PropTypes.shape({
-				body: PropTypes.string.isRequired,
-				frontmatter: PropTypes.object.isRequired,
-			}).isRequired,
-		}).isRequired,
-	).isRequired,
+	content: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 export default Contact;

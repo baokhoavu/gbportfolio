@@ -1,29 +1,29 @@
 import { useEffect, useState } from "react";
 
-// https://usehooks.com/useOnScreen/
+export default function useOnScreen(ref, options = {}) {
+  const [isVisible, setIsVisible] = useState(false);
 
-export default (ref, threshold = 0.25) => {
-	const [isIntersecting, setIntersecting] = useState(false);
+  useEffect(() => {
+    const element = ref.current;
 
-	useEffect(() => {
-		const element = ref.current;
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) {
-					setIntersecting(true);
-					observer.unobserve(entry.target);
-				}
-			},
-			{
-				threshold,
-			},
-		);
-		if (element) {
-			setTimeout(() => observer.observe(element), 3500);
-		}
-		return () => {
-			observer.unobserve(element);
-		};
-	}, [ref, threshold]);
-	return isIntersecting;
-};
+    // Guard for StrictMode + unmounts
+    if (!element || !(element instanceof Element)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      options
+    );
+
+    observer.observe(element);
+
+    return () => {
+      if (element instanceof Element) {
+        observer.unobserve(element);
+      }
+    };
+  }, [ref, options]);
+
+  return isVisible;
+}
