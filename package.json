@@ -45,6 +45,9 @@
     "react"
   ],
   "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "build": "npm run security:check && vite build",
     "build:vercel": "node scripts/vercel-security-check.js && vite build",
