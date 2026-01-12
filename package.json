@@ -16,7 +16,7 @@
 		"react-helmet-async": "^2.0.5",
 		"react-router-dom": "^6.26.1",
 		"react-visibility-sensor": "^5.1.1",
-		"styled-components": "^6.1.19"
+		"styled-components": "^6.3.5"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^1.9.3",
